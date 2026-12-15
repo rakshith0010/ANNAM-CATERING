@@ -3,41 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Annam Catering | Authentic South Indian & Kongunadu Caterers in Coimbatore</title>
-  <meta name="description" content="Annam Catering in Samichettipalayam, Coimbatore offers authentic South Indian banana leaf virundhu, Kongunadu wedding feasts, live counters, and customized event catering. Open until 10:00 PM." />
+  <title>Annam Catering | Authentic South Indian & Kongunadu Catering in Coimbatore</title>
+  <meta name="description" content="Annam Catering in Samichettipalayam, Coimbatore. Authentic South Indian wedding feasts, Kongunadu specialties, live tiffin counters, and corporate catering. Call +91 96002 00960. Open until 10:00 PM." />
   
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
+            ivory: '#FDFBF7',
+            sand: '#F5EFE6',
             maroon: {
-              DEFAULT: '#8B2635',
-              dark: '#691925',
-              light: '#A83244'
+              DEFAULT: '#6B1D1D',
+              dark: '#4A1212',
+              light: '#8E2828'
             },
             saffron: {
               DEFAULT: '#D97706',
-              light: '#F59E0B',
-              pale: '#FEF3C7'
+              light: '#FEF3C7',
+              gold: '#B45309'
             },
-            emeraldleaf: {
-              DEFAULT: '#1B4D3E',
-              dark: '#12362B',
-              light: '#276B56'
+            leaf: {
+              DEFAULT: '#1E5631',
+              light: '#E8F3EC',
+              dark: '#143D22'
             },
-            ivory: {
-              DEFAULT: '#FDFBF7',
-              warm: '#F7F2E8',
-              border: '#E8DEC8'
-            }
+            charcoal: '#1F2937'
           },
           fontFamily: {
             serif: ['"Playfair Display"', 'Georgia', 'serif'],
@@ -49,241 +51,196 @@
   </script>
 
   <style>
-    /* Custom subtle kolam & culinary pattern overlays */
-    .kolam-bg {
+    body {
       background-color: #FDFBF7;
-      background-image: radial-gradient(#D97706 0.65px, transparent 0.65px), radial-gradient(#8B2635 0.65px, #FDFBF7 0.65px);
+      color: #1F2937;
+    }
+    .kolam-pattern {
+      background-image: radial-gradient(#D97706 1px, transparent 1px), radial-gradient(#6B1D1D 1px, #FDFBF7 1px);
       background-size: 32px 32px;
       background-position: 0 0, 16px 16px;
+      opacity: 0.04;
     }
-
-    /* Custom range slider styling */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
+    .banana-leaf-gradient {
+      background: linear-gradient(135deg, #1E5631 0%, #143D22 100%);
     }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 8px;
-      border-radius: 999px;
-      background: #E8DEC8;
+    .royal-maroon-gradient {
+      background: linear-gradient(135deg, #6B1D1D 0%, #4A1212 100%);
     }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      margin-top: -6px;
-      background-color: #8B2635;
-      border: 3px solid #FDFBF7;
-      box-shadow: 0 2px 6px rgba(139, 38, 53, 0.4);
-      height: 20px;
-      width: 20px;
-      border-radius: 50%;
-      transition: transform 0.15s ease;
+    ::-webkit-scrollbar {
+      width: 8px;
     }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+    ::-webkit-scrollbar-track {
+      background: #F5EFE6;
     }
-
-    /* Smooth fade transitions */
-    .fade-in {
-      animation: fadeIn 0.35s ease-out forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    ::-webkit-scrollbar-thumb {
+      background: #6B1D1D;
+      border-radius: 4px;
     }
   </style>
 </head>
-<body class="bg-ivory text-stone-800 font-sans antialiased selection:bg-saffron selection:text-white">
+<body class="font-sans antialiased selection:bg-saffron selection:text-white">
 
-  <!-- TOP ANNOUNCEMENT & LIVE STATUS BAR -->
-  <div class="bg-emeraldleaf text-ivory text-xs sm:text-sm py-2 px-4 border-b border-emeraldleaf-light/30">
+  <!-- Top Utility Bar -->
+  <div class="bg-maroon-dark text-ivory text-xs py-2 px-4 border-b border-saffron/20">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="relative flex h-2.5 w-2.5">
-          <span id="livePulse" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-          <span id="liveDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+          Samichettipalayam, Coimbatore
         </span>
-        <span id="openStatusText" class="font-medium tracking-wide">Open until 10:00 PM • Samichettipalayam, Coimbatore</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-emerald-300 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Open until 10:00 PM
+        </span>
       </div>
-      <div class="flex items-center gap-4 text-ivory/90">
-        <span class="hidden md:inline">Serving Weddings, Grahapravesam &amp; Corporate Events across Coimbatore</span>
-        <a href="#contact" class="underline decoration-amber-400 underline-offset-4 hover:text-amber-300 font-semibold transition">Book Tasting / Consultation &rarr;</a>
+      <div class="flex items-center gap-4">
+        <a href="tel:+919600200960" class="hover:text-amber-300 transition inline-flex items-center gap-1 font-semibold">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400"></i>
+          +91 96002 00960
+        </a>
+        <button onclick="downloadVCard()" class="hidden sm:inline-flex hover:text-amber-300 transition items-center gap-1 cursor-pointer">
+          <i data-lucide="contact" class="w-3.5 h-3.5"></i>
+          Save Contact (.vcf)
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- STICKY NAVIGATION HEADER -->
-  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-ivory-border shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Brand Logo -->
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-maroon to-maroon-dark flex items-center justify-center shadow-md border border-amber-400/40 group-hover:scale-105 transition-transform">
-            <!-- Brass Lamp & Banana Leaf Emblem SVG -->
-            <svg class="w-7 h-7 text-amber-300" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M18 4C18 4 14.5 9.2 14.5 12.2C14.5 14.133 16.067 15.7 18 15.7C19.933 15.7 21.5 14.133 21.5 12.2C21.5 9.2 18 4 18 4Z" fill="#FBBF24"/>
-              <path d="M9 17.5C12.5 17.5 15.2 19 18 19C20.8 19 23.5 17.5 27 17.5C25.5 20.5 22.2 22 18 22C13.8 22 10.5 20.5 9 17.5Z" fill="#FDE68A"/>
-              <path d="M16.5 22H19.5V28H16.5V22Z" fill="#F59E0B"/>
-              <path d="M11 30.5C11 29.1193 12.1193 28 13.5 28H22.5C23.8807 28 25 29.1193 25 30.5V31.5H11V30.5Z" fill="#FBBF24"/>
-              <path d="M6 25C9.5 26.8 13.5 27.2 16 26.5" stroke="#34D399" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M30 25C26.5 26.8 22.5 27.2 20 26.5" stroke="#34D399" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div>
-            <span class="block font-serif text-xl sm:text-2xl font-bold text-maroon tracking-tight leading-none">Annam Catering</span>
-            <span class="block text-[11px] uppercase tracking-[0.18em] text-emeraldleaf font-semibold mt-1">Samichettipalayam • Coimbatore</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-stone-700">
-          <a href="#overview" class="hover:text-maroon transition py-2">Overview</a>
-          <a href="#menu" class="hover:text-maroon transition py-2">Menu &amp; Packages</a>
-          <a href="#calculator" class="hover:text-maroon transition py-2">Quote Calculator</a>
-          <a href="#gallery" class="hover:text-maroon transition py-2">Gallery</a>
-          <a href="#reviews" class="hover:text-maroon transition py-2">Reviews</a>
-          <a href="#contact" class="hover:text-maroon transition py-2">Contact</a>
-        </nav>
-
-        <!-- Action Buttons -->
-        <div class="hidden sm:flex items-center gap-3">
-          <a href="#calculator" class="px-4 py-2.5 rounded-xl border border-maroon/30 text-maroon hover:bg-maroon/5 text-sm font-semibold transition">
-            Price Estimator
-          </a>
-          <a href="#contact" class="px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold shadow-sm hover:shadow transition flex items-center gap-2">
-            <span>Enquire Now</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
+  <!-- Main Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl royal-maroon-gradient flex items-center justify-center text-amber-300 shadow-md group-hover:scale-105 transition">
+          <i data-lucide="utensils-crossed" class="w-6 h-6"></i>
         </div>
+        <div>
+          <span class="font-serif text-2xl font-bold text-maroon tracking-tight block leading-none">Annam Catering</span>
+          <span class="text-[11px] uppercase tracking-widest text-saffron-gold font-semibold">Samichettipalayam • Coimbatore</span>
+        </div>
+      </a>
 
-        <!-- Mobile Menu Toggle -->
-        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-ivory-border text-maroon hover:bg-ivory-warm transition">
-          <svg id="menuOpenIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="menuCloseIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-700">
+        <a href="#overview" class="hover:text-maroon transition">Overview</a>
+        <a href="#menu" class="hover:text-maroon transition">Menu & Price List</a>
+        <a href="#estimator" class="hover:text-maroon transition">Plate Estimator</a>
+        <a href="#gallery" class="hover:text-maroon transition">Photos</a>
+        <a href="#reviews" class="hover:text-maroon transition">Reviews</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <button onclick="downloadVCard()" class="px-4 py-2.5 rounded-lg border border-maroon/30 text-maroon font-semibold text-sm hover:bg-maroon/5 transition inline-flex items-center gap-2 cursor-pointer">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          Add Contact
         </button>
+        <a href="#enquire" class="px-5 py-2.5 rounded-lg royal-maroon-gradient text-white font-semibold text-sm hover:opacity-95 transition shadow-md inline-flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4 text-emerald-300"></i>
+          Enquire Now
+        </a>
       </div>
+
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-maroon hover:bg-stone-100" aria-label="Open menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-ivory border-t border-ivory-border px-4 pt-3 pb-6 space-y-2 shadow-lg">
-      <a href="#overview" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-ivory-warm hover:text-maroon">Overview &amp; Services</a>
-      <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-ivory-warm hover:text-maroon">Menu &amp; Price List</a>
-      <a href="#calculator" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-ivory-warm hover:text-maroon">Custom Quote Calculator</a>
-      <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-ivory-warm hover:text-maroon">Photo Gallery</a>
-      <a href="#reviews" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-ivory-warm hover:text-maroon">Customer Reviews</a>
-      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-ivory-warm hover:text-maroon">Contact &amp; Hours</a>
-      <div class="pt-3 grid grid-cols-2 gap-3">
-        <a href="#calculator" class="mobile-nav-link text-center py-3 rounded-xl border border-maroon text-maroon font-semibold text-sm">Estimate Cost</a>
-        <a href="#contact" class="mobile-nav-link text-center py-3 rounded-xl bg-maroon text-white font-semibold text-sm">Enquire Now</a>
+    <div id="mobileMenu" class="hidden md:hidden bg-ivory border-t border-stone-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
+      <a href="#overview" class="block py-2 text-stone-800 font-medium hover:text-maroon">Overview</a>
+      <a href="#menu" class="block py-2 text-stone-800 font-medium hover:text-maroon">Menu & Price List</a>
+      <a href="#estimator" class="block py-2 text-stone-800 font-medium hover:text-maroon">Plate Estimator</a>
+      <a href="#gallery" class="block py-2 text-stone-800 font-medium hover:text-maroon">Photos</a>
+      <a href="#reviews" class="block py-2 text-stone-800 font-medium hover:text-maroon">Reviews</a>
+      <div class="pt-2 grid grid-cols-2 gap-3">
+        <button onclick="downloadVCard()" class="py-2.5 px-3 rounded-lg border border-maroon text-maroon font-semibold text-sm flex items-center justify-center gap-1.5">
+          <i data-lucide="user-plus" class="w-4 h-4"></i> Add Contact
+        </button>
+        <a href="#enquire" class="py-2.5 px-3 rounded-lg royal-maroon-gradient text-white font-semibold text-sm flex items-center justify-center gap-1.5">
+          Enquire Now
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-ivory-warm via-ivory to-ivory pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-ivory-border">
-    <!-- Decorative Royal Arch Glow -->
-    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-saffron/10 blur-3xl pointer-events-none"></div>
-    <div class="absolute top-40 -left-24 w-80 h-80 rounded-full bg-emeraldleaf/10 blur-3xl pointer-events-none"></div>
-
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
+    <div class="absolute inset-0 kolam-pattern pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
         
-        <!-- Left Content -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffron-pale border border-saffron/30 text-maroon text-xs sm:text-sm font-semibold">
-            <svg class="w-4 h-4 text-saffron" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
-            <span>Samichettipalayam, Coimbatore • Traditional &amp; Contemporary Catering</span>
+          <div class="inline-flex flex-wrap items-center gap-2 bg-leaf-light border border-leaf/20 text-leaf px-3.5 py-1.5 rounded-full text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-leaf animate-ping"></span>
+            <span>Open Today until 10:00 PM</span>
+            <span class="text-leaf/40">•</span>
+            <span>Samichettipalayam, Coimbatore</span>
           </div>
 
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-stone-900 leading-[1.14] tracking-tight">
-            Authentic Flavors of <span class="text-maroon">Coimbatore</span>, Crafted for Every Celebration
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-maroon leading-[1.12]">
+            Sacred Traditions Served Fresh on Every <span class="text-saffron italic">Banana Leaf.</span>
           </h1>
 
-          <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl">
-            From time-honored <strong class="text-stone-800 font-semibold">Kongunadu Banana Leaf Virundhu</strong> to vibrant live tiffin counters and grand wedding banquets, Annam Catering brings warmth, purity, and unforgettable hospitality to your special occasions.
+          <p class="text-lg text-stone-600 max-w-2xl leading-relaxed">
+            From grand Kongunadu wedding <em>Virundhu</em> feasts to intimate housewarmings and corporate gatherings across Coimbatore, <strong>Annam Catering</strong> crafts pure, aromatic South Indian cuisine with warm hospitality.
           </p>
 
-          <!-- Primary & Secondary CTAs -->
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#menu" class="px-7 py-4 rounded-2xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-base shadow-lg shadow-maroon/20 transition transform hover:-translate-y-0.5 flex items-center gap-2.5">
-              <span>Explore Menu &amp; Packages</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            <a href="#enquire" class="px-7 py-4 rounded-xl royal-maroon-gradient text-white font-semibold text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition inline-flex items-center gap-2.5">
+              <span>Enquire on WhatsApp</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-amber-300"></i>
             </a>
-            <a href="#calculator" class="px-7 py-4 rounded-2xl bg-white hover:bg-ivory-warm text-emeraldleaf border-2 border-emeraldleaf/25 font-semibold text-base transition flex items-center gap-2">
-              <svg class="w-5 h-5 text-saffron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-              <span>Get Instant Quote</span>
+            <a href="tel:+919600200960" class="px-6 py-4 rounded-xl bg-white border border-stone-300 text-stone-800 font-semibold text-base hover:border-maroon hover:text-maroon transition inline-flex items-center gap-2">
+              <i data-lucide="phone-call" class="w-5 h-5 text-saffron"></i>
+              <span>Call +91 96002 00960</span>
             </a>
           </div>
 
-          <!-- Highlight Feature Strip -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
-            <div class="p-3.5 rounded-2xl bg-white/90 border border-ivory-border shadow-sm">
-              <div class="w-8 h-8 rounded-lg bg-emeraldleaf/10 text-emeraldleaf flex items-center justify-center mb-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-              <p class="font-bold text-stone-900 text-xs sm:text-sm">100% Hygienic</p>
-              <p class="text-[11px] text-stone-500 mt-0.5">Freshly ground spices</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-white/90 border border-ivory-border shadow-sm">
-              <div class="w-8 h-8 rounded-lg bg-saffron/15 text-saffron flex items-center justify-center mb-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-              </div>
-              <p class="font-bold text-stone-900 text-xs sm:text-sm">Banana Leaf Feast</p>
-              <p class="text-[11px] text-stone-500 mt-0.5">Traditional Panthi service</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-white/90 border border-ivory-border shadow-sm">
-              <div class="w-8 h-8 rounded-lg bg-maroon/10 text-maroon flex items-center justify-center mb-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-              </div>
-              <p class="font-bold text-stone-900 text-xs sm:text-sm">Custom Menus</p>
-              <p class="text-[11px] text-stone-500 mt-0.5">50 to 1,500+ guests</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-white/90 border border-ivory-border shadow-sm">
-              <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-700 flex items-center justify-center mb-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              </div>
-              <p class="font-bold text-stone-900 text-xs sm:text-sm">On-Time Delivery</p>
-              <p class="text-[11px] text-stone-500 mt-0.5">Across Coimbatore</p>
-            </div>
+          <div class="pt-4 flex flex-wrap items-center gap-6 text-sm text-stone-600 border-t border-stone-200/80">
+            <button onclick="downloadVCard()" class="inline-flex items-center gap-2 hover:text-maroon font-medium transition cursor-pointer">
+              <span class="w-8 h-8 rounded-full bg-sand flex items-center justify-center text-maroon">
+                <i data-lucide="contact" class="w-4 h-4"></i>
+              </span>
+              Add Contact
+            </button>
+            <button onclick="openReviewModal()" class="inline-flex items-center gap-2 hover:text-maroon font-medium transition cursor-pointer">
+              <span class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-saffron-gold">
+                <i data-lucide="star" class="w-4 h-4"></i>
+              </span>
+              Click to Rate (Be the first!)
+            </button>
+            <a href="#location" class="inline-flex items-center gap-2 hover:text-maroon font-medium transition">
+              <span class="w-8 h-8 rounded-full bg-leaf-light flex items-center justify-center text-leaf">
+                <i data-lucide="navigation" class="w-4 h-4"></i>
+              </span>
+              Samichettipalayam
+            </a>
           </div>
         </div>
 
-        <!-- Right Visual Showcase Card -->
-        <div class="lg:col-span-5">
-          <div class="relative rounded-3xl bg-emeraldleaf p-3 sm:p-4 shadow-2xl border-2 border-saffron/40">
-            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-emeraldleaf-dark">
-              <img 
-                src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1000&q=80" 
-                onerror="this.onerror=null;this.src='https://placehold.co/800x600/1B4D3E/FDE68A?text=Royal+Banana+Leaf+Virundhu';"
-                alt="Traditional South Indian Banana Leaf Feast by Annam Catering" 
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-              <div class="absolute bottom-4 left-4 right-4 text-white">
-                <span class="inline-block px-2.5 py-1 rounded-md bg-saffron text-white text-[11px] font-bold uppercase tracking-wider mb-1.5">Signature Feast</span>
-                <h3 class="font-serif text-xl sm:text-2xl font-bold">Royal Kongunadu Wedding Virundhu</h3>
-                <p class="text-xs sm:text-sm text-stone-200 mt-1">24+ traditional courses served hot on fresh Nendran banana leaves</p>
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-4/5 bg-stone-200">
+            <img 
+              src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=1000&q=80" 
+              alt="Traditional South Indian Banana Leaf Feast by Annam Catering" 
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-linear-to-t from-maroon-dark/90 via-maroon-dark/20 to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 right-6 text-white space-y-2">
+              <div class="inline-flex items-center gap-1.5 bg-saffron text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Pure & Hygienic Kitchen
               </div>
+              <h3 class="font-serif text-2xl font-bold">24+ Item Kalyana Virundhu</h3>
+              <p class="text-sm text-stone-200">Custom vegetarian & Kongunadu non-veg menus tailored for 50 to 2,000+ guests.</p>
             </div>
+          </div>
 
-            <!-- Floating Quick Info Card -->
-            <div class="mt-3 bg-ivory rounded-2xl p-4 flex items-center justify-between gap-3">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">Packages Starting From</p>
-                <p class="font-serif text-2xl font-bold text-maroon">₹180 <span class="text-xs font-sans font-normal text-stone-600">/ plate</span></p>
-              </div>
-              <div class="h-10 w-px bg-ivory-border"></div>
-              <div class="text-right">
-                <p class="text-xs font-semibold text-emeraldleaf">Open Daily</p>
-                <p class="text-sm font-bold text-stone-800">Until 10:00 PM</p>
-              </div>
+          <div class="hidden sm:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-xl border border-stone-100 absolute -bottom-6 -left-6 max-w-xs">
+            <div class="w-12 h-12 rounded-xl bg-leaf-light text-leaf flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-saffron-gold">Coimbatore Local</p>
+              <p class="text-sm font-bold text-stone-900">On-Time Venue Delivery & Live Counters</p>
             </div>
           </div>
         </div>
@@ -292,486 +249,387 @@
     </div>
   </section>
 
-  <!-- OVERVIEW & SERVICES SECTION -->
-  <section id="overview" class="py-16 lg:py-24 bg-ivory">
+  <!-- Overview & Highlights Section -->
+  <section id="overview" class="py-16 bg-sand/70 border-y border-stone-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-14">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron">Our Culinary Heritage</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Hospitality Rooted in Tradition, Tailored for Modern Celebrations</h2>
-        <p class="text-stone-600 mt-4 text-base sm:text-lg leading-relaxed">
-          Located in <strong class="text-stone-800">Samichettipalayam, Coimbatore</strong>, Annam Catering is dedicated to the sacred Indian belief that <em>"Annam Para Brahmam"</em>—food is divine. Every dish is prepared with cold-pressed oils, farm-fresh Coimbatore vegetables, and authentic heirloom recipes.
-        </p>
-      </div>
-
-      <!-- 4 Core Catering Service Pillars -->
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Service 1 -->
-        <div class="group bg-white rounded-3xl p-6 border border-ivory-border hover:border-maroon/40 shadow-sm hover:shadow-xl transition-all duration-300">
-          <div class="w-14 h-14 rounded-2xl bg-emeraldleaf/10 text-emeraldleaf flex items-center justify-center mb-5 group-hover:bg-emeraldleaf group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Banana Leaf Virundhu</h3>
-          <p class="text-sm text-stone-600 leading-relaxed">
-            Authentic seated Panthi dining with uniformed servers, traditional sequence serving, and brass tableware for weddings &amp; Grahapravesam.
-          </p>
-        </div>
-
-        <!-- Service 2 -->
-        <div class="group bg-white rounded-3xl p-6 border border-ivory-border hover:border-maroon/40 shadow-sm hover:shadow-xl transition-all duration-300">
-          <div class="w-14 h-14 rounded-2xl bg-saffron/15 text-saffron flex items-center justify-center mb-5 group-hover:bg-saffron group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Live Tiffin &amp; Chaat Counters</h3>
-          <p class="text-sm text-stone-600 leading-relaxed">
-            Interactive live stations featuring crispy Ghee Roast Dosa, piping hot Jalebi, Kumbakonam Degree Filter Coffee, and savory chaats.
-          </p>
-        </div>
-
-        <!-- Service 3 -->
-        <div class="group bg-white rounded-3xl p-6 border border-ivory-border hover:border-maroon/40 shadow-sm hover:shadow-xl transition-all duration-300">
-          <div class="w-14 h-14 rounded-2xl bg-maroon/10 text-maroon flex items-center justify-center mb-5 group-hover:bg-maroon group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Royal Buffet Setups</h3>
-          <p class="text-sm text-stone-600 leading-relaxed">
-            Elegant chafing dish presentations with multi-cuisine South Indian, North Indian, and Indo-Chinese spreads for receptions &amp; corporate events.
-          </p>
-        </div>
-
-        <!-- Service 4 -->
-        <div class="group bg-white rounded-3xl p-6 border border-ivory-border hover:border-maroon/40 shadow-sm hover:shadow-xl transition-all duration-300">
-          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-700 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-          </div>
-          <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Bulk Hot-Box Delivery</h3>
-          <p class="text-sm text-stone-600 leading-relaxed">
-            Insulated food-grade hot-pack delivery for intimate family poojas, birthday parties, and office lunches in and around Samichettipalayam.
-          </p>
-        </div>
-      </div>
-
-      <!-- Occasions Strip -->
-      <div class="mt-10 bg-ivory-warm rounded-3xl p-6 sm:p-8 border border-ivory-border flex flex-col md:flex-row items-center justify-between gap-6">
-        <div>
-          <h4 class="font-serif text-xl font-bold text-stone-900">Catering For Every Milestone</h4>
-          <p class="text-sm text-stone-600 mt-1">Customizable vegetarian &amp; traditional Kongunadu menus tailored to your budget.</p>
-        </div>
-        <div class="flex flex-wrap gap-2.5">
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-ivory-border text-xs font-semibold text-stone-700">Weddings &amp; Muhurtham</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-ivory-border text-xs font-semibold text-stone-700">Grahapravesam</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-ivory-border text-xs font-semibold text-stone-700">Engagement</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-ivory-border text-xs font-semibold text-stone-700">Seemantham</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-ivory-border text-xs font-semibold text-stone-700">Birthday Parties</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-ivory-border text-xs font-semibold text-stone-700">Corporate Lunches</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE MENU & PRICE LIST SECTION -->
-  <section id="menu" class="py-16 lg:py-24 kolam-bg border-y border-ivory-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-maroon">Transparent Pricing &amp; Curated Menus</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Signature Packages &amp; Price List</h2>
-        <p class="text-stone-600 mt-3 text-base">
-          Explore our popular Coimbatore catering menus. Every package can be personalized to match your family traditions and guest preferences.
-        </p>
-      </div>
-
-      <!-- Category Filter Tabs -->
-      <div id="menuTabs" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
-        <button data-category="all" class="menu-tab active px-5 py-2.5 rounded-full text-sm font-semibold bg-maroon text-white shadow-sm transition">
-          All Packages
-        </button>
-        <button data-category="virundhu" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-ivory-border hover:border-maroon/40 transition">
-          Traditional Wedding Virundhu
-        </button>
-        <button data-category="tiffin" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-ivory-border hover:border-maroon/40 transition">
-          Breakfast &amp; Tiffin
-        </button>
-        <button data-category="kongunadu" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-ivory-border hover:border-maroon/40 transition">
-          Kongunadu Specials
-        </button>
-        <button data-category="sweets" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-ivory-border hover:border-maroon/40 transition">
-          Sweets &amp; Savories
-        </button>
-        <button data-category="live" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-stone-700 border border-ivory-border hover:border-maroon/40 transition">
-          Live Counters
-        </button>
-      </div>
-
-      <!-- Menu Cards Grid (Populated via JS) -->
-      <div id="menuGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE QUOTE & PLATE ESTIMATOR -->
-  <section id="calculator" class="py-16 lg:py-24 bg-emeraldleaf text-ivory relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#FBBF24 1px, transparent 1px); background-size: 24px 24px;"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">Instant Event Budgeting</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Custom Event Quote &amp; Plate Estimator</h2>
-        <p class="text-ivory/80 mt-3 text-base">
-          Configure your event details below to get an instant cost estimate, then send it directly to our catering manager in Samichettipalayam.
+        <span class="text-xs font-bold uppercase tracking-widest text-saffron-gold">Overview</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-1">Crafted for Celebrations Across Coimbatore</h2>
+        <p class="text-stone-600 mt-3 leading-relaxed">
+          Located in <strong>Samichettipalayam, Coimbatore</strong>, Annam Catering brings traditional Tamil culinary heritage together with spotless event execution. Whether you are hosting an auspicious early-morning <em>Muhurtham</em> breakfast, a grand wedding lunch, or a corporate dinner, every dish is prepared fresh using cold-pressed oils, farm-fresh vegetables, and freshly ground spices.
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-stone-200/70 shadow-xs hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-4">
+            <i data-lucide="flame" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Freshly Ground Masalas</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Zero artificial colors or preservatives. Authentic Kongunadu spice blends roasted in-house.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-stone-200/70 shadow-xs hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-leaf-light text-leaf flex items-center justify-center mb-4">
+            <i data-lucide="sprout" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Separate Veg & Non-Veg</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Dedicated vessels, preparation stations, and serving teams for pure vegetarian and non-veg orders.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-stone-200/70 shadow-xs hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-saffron-gold flex items-center justify-center mb-4">
+            <i data-lucide="coffee" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Live Tiffin & Filter Coffee</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Hot ghee roast dosas, fluffy idlis, kuzhi paniyaram, and brass-davara Kumbakonam degree coffee.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-stone-200/70 shadow-xs hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-stone-100 text-stone-800 flex items-center justify-center mb-4">
+            <i data-lucide="clock" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Open Until 10:00 PM</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">Walk in or call +91 96002 00960 to schedule a menu tasting consultation any day up to 10:00 PM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu & Price List Section -->
+  <section id="menu" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-saffron-gold">Transparent Price List</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-1">Catering Packages & Menus</h2>
+          <p class="text-stone-600 mt-2 max-w-2xl">Select a category below to view per-plate pricing. Click <strong>"Select for Quote"</strong> on any package to calculate your event budget instantly.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="menuTabs">
+          <button data-category="all" class="menu-tab active px-4 py-2 rounded-full text-sm font-semibold bg-maroon text-white transition cursor-pointer">All Menus</button>
+          <button data-category="wedding" class="menu-tab px-4 py-2 rounded-full text-sm font-semibold bg-sand text-stone-700 hover:bg-maroon/10 transition cursor-pointer">Wedding Virundhu</button>
+          <button data-category="tiffin" class="menu-tab px-4 py-2 rounded-full text-sm font-semibold bg-sand text-stone-700 hover:bg-maroon/10 transition cursor-pointer">Breakfast & Tiffin</button>
+          <button data-category="kongu" class="menu-tab px-4 py-2 rounded-full text-sm font-semibold bg-sand text-stone-700 hover:bg-maroon/10 transition cursor-pointer">Kongunadu Specials</button>
+          <button data-category="sweets" class="menu-tab px-4 py-2 rounded-full text-sm font-semibold bg-sand text-stone-700 hover:bg-maroon/10 transition cursor-pointer">Sweets & Live Counters</button>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Event Quote & Plate Estimator -->
+  <section id="estimator" class="py-20 banana-leaf-gradient text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
         
-        <!-- Calculator Inputs (Left 7 Columns) -->
-        <div class="lg:col-span-7 bg-ivory text-stone-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
-          
-          <!-- Row 1: Event Type & Meal Session -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="inline-block bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Instant Budget Planner</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">Estimate Your Event Catering Cost</h2>
+          <p class="text-emerald-100 leading-relaxed">
+            Planning a marriage, engagement, Seemantham, or housewarming in Coimbatore? Adjust your guest count, choose a menu tier, and add live counters to get an instant ballpark estimate.
+          </p>
+          <ul class="space-y-3 text-sm text-emerald-50 pt-2">
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-300 shrink-0"></i>
+              <span>Includes fresh banana leaves, drinking water cups & service staff</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-300 shrink-0"></i>
+              <span>Free delivery within Samichettipalayam & Periyanaickenpalayam</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-300 shrink-0"></i>
+              <span>Customizable dishes to match family traditions</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7 bg-ivory text-stone-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
-              <label for="calcEventType" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">1. Event Occasion</label>
-              <select id="calcEventType" class="w-full px-4 py-3 rounded-xl bg-white border border-ivory-border font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-maroon">
-                <option value="Wedding / Muhurtham">Wedding / Muhurtham</option>
-                <option value="Wedding Reception">Wedding Reception</option>
-                <option value="Grahapravesam (Housewarming)">Grahapravesam (Housewarming)</option>
-                <option value="Engagement / Seemantham">Engagement / Seemantham</option>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Occasion Type</label>
+              <select id="estEvent" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold focus:outline-none focus:border-maroon">
+                <option value="Wedding / Reception">Wedding / Reception</option>
+                <option value="Engagement / Betrothal">Engagement / Betrothal</option>
+                <option value="Housewarming (Grihapravesam)">Housewarming (Grihapravesam)</option>
                 <option value="Birthday / Family Function">Birthday / Family Function</option>
-                <option value="Corporate Event">Corporate Event</option>
+                <option value="Corporate / Industrial Lunch">Corporate / Industrial Lunch</option>
               </select>
             </div>
+
             <div>
-              <label for="calcSession" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">2. Meal Session</label>
-              <select id="calcSession" class="w-full px-4 py-3 rounded-xl bg-white border border-ivory-border font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-maroon">
-                <option value="Lunch (Banana Leaf / Buffet)">Lunch (Banana Leaf / Buffet)</option>
-                <option value="Morning Breakfast / Muhurtham Tiffin">Morning Breakfast / Muhurtham Tiffin</option>
-                <option value="Dinner Reception">Dinner Reception</option>
-                <option value="Evening High-Tea & Snacks">Evening High-Tea &amp; Snacks</option>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Menu Package</label>
+              <select id="estPackage" onchange="calculateEstimate()" class="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-sm font-semibold focus:outline-none focus:border-maroon">
+                <option value="160">Subha Muhurtham Tiffin (₹160 / plate)</option>
+                <option value="240">Traditional South Indian Lunch (₹240 / plate)</option>
+                <option value="350" selected>Grand Kalyana Virundhu - 24 Items (₹350 / plate)</option>
+                <option value="420">Kongunadu Non-Veg Feast (₹420 / plate)</option>
+                <option value="520">Royal Maharaja Wedding Banquet (₹520 / plate)</option>
               </select>
             </div>
           </div>
 
-          <!-- Row 2: Guest Count Slider -->
-          <div class="bg-ivory-warm p-5 rounded-2xl border border-ivory-border">
-            <div class="flex items-center justify-between mb-3">
-              <label for="calcGuests" class="text-xs font-bold uppercase tracking-wider text-stone-600">3. Expected Guest Count</label>
-              <div class="flex items-center gap-2">
-                <input type="number" id="calcGuestsInput" min="50" max="1500" step="10" value="250" class="w-24 px-3 py-1.5 rounded-lg bg-white border border-ivory-border text-right font-bold text-maroon text-lg focus:outline-none focus:ring-2 focus:ring-maroon" />
-                <span class="text-sm font-semibold text-stone-600">Guests</span>
-              </div>
+          <div class="mt-6 bg-sand/70 p-5 rounded-2xl border border-stone-200">
+            <div class="flex items-center justify-between mb-2">
+              <label for="estGuests" class="text-xs font-bold uppercase tracking-wider text-stone-600">Estimated Guest Count</label>
+              <span class="text-xl font-bold text-maroon"><span id="guestCountDisplay">250</span> Plates</span>
             </div>
-            <input type="range" id="calcGuests" min="50" max="1500" step="10" value="250" class="w-full" />
-            <div class="flex justify-between text-[11px] font-medium text-stone-500 mt-2">
-              <span>50 Guests (Intimate)</span>
+            <input type="range" id="estGuests" min="50" max="1500" step="25" value="250" oninput="calculateEstimate()" class="w-full accent-maroon cursor-pointer" />
+            <div class="flex justify-between text-xs text-stone-500 mt-1">
+              <span>50 Guests</span>
               <span>500 Guests</span>
               <span>1,000 Guests</span>
               <span>1,500+ Guests</span>
             </div>
           </div>
 
-          <!-- Row 3: Select Package Tier -->
-          <div>
-            <label for="calcPackage" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">4. Select Menu Package Tier</label>
-            <select id="calcPackage" class="w-full px-4 py-3.5 rounded-xl bg-white border border-ivory-border font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-maroon">
-              <option value="180" data-name="Morning Tiffin Package">Morning Tiffin Package — ₹180 / plate</option>
-              <option value="350" data-name="Classic Banana Leaf Virundhu" selected>Classic Banana Leaf Virundhu — ₹350 / plate</option>
-              <option value="450" data-name="Evening Reception Buffet">Evening Reception Buffet — ₹450 / plate</option>
-              <option value="550" data-name="Royal Kongu Wedding Feast">Royal Kongu Wedding Feast — ₹550 / plate</option>
-              <option value="480" data-name="Kongunadu Heritage Non-Veg Feast">Kongunadu Heritage Non-Veg Feast — ₹480 / plate</option>
-            </select>
-          </div>
-
-          <!-- Row 4: Optional Live Counters -->
-          <div>
-            <span class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">5. Optional Live Counters (Per Plate Add-on)</span>
-            <div class="grid sm:grid-cols-2 gap-3">
-              <label class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-ivory-border hover:border-saffron cursor-pointer transition">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" class="addon-checkbox w-4 h-4 accent-maroon rounded" data-name="Kumbakonam Filter Coffee" value="25" checked />
-                  <span class="text-sm font-semibold text-stone-800">Degree Filter Coffee</span>
+          <div class="mt-6">
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">Optional Live Counters (Per Plate Add-on)</label>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-stone-200 hover:border-maroon cursor-pointer bg-white">
+                <input type="checkbox" value="35" class="est-addon accent-maroon w-4 h-4" onchange="calculateEstimate()" />
+                <div class="text-xs">
+                  <span class="font-bold block text-stone-800">Filter Coffee & Tea</span>
+                  <span class="text-stone-500">+₹35 / guest</span>
                 </div>
-                <span class="text-xs font-bold text-emeraldleaf">+₹25/pl</span>
               </label>
-
-              <label class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-ivory-border hover:border-saffron cursor-pointer transition">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" class="addon-checkbox w-4 h-4 accent-maroon rounded" data-name="Live Ghee Dosa & Podi Idli" value="45" />
-                  <span class="text-sm font-semibold text-stone-800">Live Dosa &amp; Podi Idli</span>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-stone-200 hover:border-maroon cursor-pointer bg-white">
+                <input type="checkbox" value="55" class="est-addon accent-maroon w-4 h-4" onchange="calculateEstimate()" />
+                <div class="text-xs">
+                  <span class="font-bold block text-stone-800">Live Dosa / Paniyaram</span>
+                  <span class="text-stone-500">+₹55 / guest</span>
                 </div>
-                <span class="text-xs font-bold text-emeraldleaf">+₹45/pl</span>
               </label>
-
-              <label class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-ivory-border hover:border-saffron cursor-pointer transition">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" class="addon-checkbox w-4 h-4 accent-maroon rounded" data-name="Live Jalebi & Rabri" value="40" />
-                  <span class="text-sm font-semibold text-stone-800">Live Jalebi &amp; Rabri</span>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-stone-200 hover:border-maroon cursor-pointer bg-white">
+                <input type="checkbox" value="45" class="est-addon accent-maroon w-4 h-4" onchange="calculateEstimate()" />
+                <div class="text-xs">
+                  <span class="font-bold block text-stone-800">Beeda & Ice Cream</span>
+                  <span class="text-stone-500">+₹45 / guest</span>
                 </div>
-                <span class="text-xs font-bold text-emeraldleaf">+₹40/pl</span>
-              </label>
-
-              <label class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-ivory-border hover:border-saffron cursor-pointer transition">
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" class="addon-checkbox w-4 h-4 accent-maroon rounded" data-name="Banarasi Beeda & Paan Counter" value="20" />
-                  <span class="text-sm font-semibold text-stone-800">Royal Paan &amp; Beeda</span>
-                </div>
-                <span class="text-xs font-bold text-emeraldleaf">+₹20/pl</span>
               </label>
             </div>
           </div>
-        </div>
 
-        <!-- Live Estimate Summary Card (Right 5 Columns) -->
-        <div class="lg:col-span-5 bg-maroon-dark text-white rounded-3xl p-6 sm:p-8 border border-amber-400/30 shadow-2xl">
-          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+          <div class="mt-7 pt-6 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span class="text-xs uppercase tracking-widest text-amber-300 font-bold">Estimated Quote</span>
-              <h3 id="summaryEventTitle" class="font-serif text-2xl font-bold mt-1">Wedding / Muhurtham</h3>
+              <span class="text-xs uppercase font-bold tracking-wider text-stone-500 block">Estimated Total</span>
+              <div class="flex items-baseline gap-2">
+                <span id="estTotal" class="font-serif text-3xl sm:text-4xl font-bold text-maroon">₹87,500</span>
+                <span id="estPerPlate" class="text-xs font-semibold text-leaf bg-leaf-light px-2 py-0.5 rounded-md">₹350 / plate</span>
+              </div>
             </div>
-            <span id="summaryGuestBadge" class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold border border-amber-300/30">
-              250 Guests
-            </span>
+            <button onclick="applyEstimateToForm()" class="px-6 py-3.5 rounded-xl royal-maroon-gradient text-white font-semibold text-sm hover:opacity-95 transition shadow-md inline-flex items-center justify-center gap-2 cursor-pointer">
+              <span>Lock Quote & Send on WhatsApp</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4 text-amber-300"></i>
+            </button>
           </div>
-
-          <div class="py-6 space-y-3.5 text-sm border-b border-white/15">
-            <div class="flex justify-between">
-              <span class="text-white/75">Meal Session:</span>
-              <span id="summarySession" class="font-semibold text-right">Lunch (Banana Leaf / Buffet)</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-white/75">Selected Package:</span>
-              <span id="summaryPackage" class="font-semibold text-right">Classic Banana Leaf Virundhu</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-white/75">Base Per-Plate Rate:</span>
-              <span id="summaryBaseRate" class="font-semibold">₹350</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-white/75">Live Counters Add-on:</span>
-              <span id="summaryAddonRate" class="font-semibold text-amber-300">+₹25 / plate</span>
-            </div>
-            <div class="flex justify-between pt-2 border-t border-white/10 text-base">
-              <span class="font-semibold">Effective Per-Plate Cost:</span>
-              <span id="summaryEffectiveRate" class="font-bold text-amber-300">₹375 / plate</span>
-            </div>
-          </div>
-
-          <div class="py-6">
-            <p class="text-xs uppercase tracking-wider text-white/70">Estimated Total Budget</p>
-            <div class="flex items-baseline gap-2 mt-1">
-              <span id="summaryTotalCost" class="font-serif text-4xl sm:text-5xl font-bold text-amber-300">₹93,750</span>
-              <span class="text-xs text-white/70">*approx.</span>
-            </div>
-            <p class="text-xs text-white/70 mt-2 leading-relaxed">
-              *Includes cooking, standard banana leaf/buffet service crew &amp; local transport within Coimbatore. Final quote tailored after menu tasting.
-            </p>
-          </div>
-
-          <button id="sendEstimateBtn" type="button" class="w-full py-4 px-6 rounded-2xl bg-saffron hover:bg-saffron-light text-stone-950 font-bold text-base shadow-lg transition flex items-center justify-center gap-2">
-            <span>Send This Estimate via Enquiry</span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </button>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- PHOTO GALLERY SHOWCASE -->
-  <section id="gallery" class="py-16 lg:py-24 bg-ivory">
+  <!-- Photos / Gallery Section -->
+  <section id="gallery" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron">Culinary Craftsmanship</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Feasts &amp; Event Gallery</h2>
-          <p class="text-stone-600 mt-2 max-w-xl">A glimpse into our traditional banana leaf spreads, live counters, festive sweets, and Coimbatore event setups.</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-saffron-gold">Photos</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-1">Culinary Showcase</h2>
+          <p class="text-stone-600 mt-1">A glimpse into our banana leaf spreads, traditional sweets, and festive setups.</p>
         </div>
-
-        <!-- Gallery Filter Tabs -->
-        <div id="galleryTabs" class="flex flex-wrap gap-2">
-          <button data-filter="all" class="gallery-tab active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-emeraldleaf text-white transition">All Photos</button>
-          <button data-filter="feast" class="gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-ivory-border hover:border-emeraldleaf transition">Banana Leaf Feasts</button>
-          <button data-filter="live" class="gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-ivory-border hover:border-emeraldleaf transition">Live Counters</button>
-          <button data-filter="sweets" class="gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-ivory-border hover:border-emeraldleaf transition">Sweets</button>
-          <button data-filter="setup" class="gallery-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-ivory-border hover:border-emeraldleaf transition">Event Setup</button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterGallery('all', this)" class="gal-btn px-4 py-1.5 rounded-full text-xs font-bold bg-maroon text-white cursor-pointer">All Photos</button>
+          <button onclick="filterGallery('feast', this)" class="gal-btn px-4 py-1.5 rounded-full text-xs font-bold bg-sand text-stone-700 hover:bg-maroon/10 cursor-pointer">Banana Leaf Feasts</button>
+          <button onclick="filterGallery('tiffin', this)" class="gal-btn px-4 py-1.5 rounded-full text-xs font-bold bg-sand text-stone-700 hover:bg-maroon/10 cursor-pointer">Tiffin & Live Counters</button>
+          <button onclick="filterGallery('sweets', this)" class="gal-btn px-4 py-1.5 rounded-full text-xs font-bold bg-sand text-stone-700 hover:bg-maroon/10 cursor-pointer">Sweets & Payasam</button>
         </div>
       </div>
 
-      <!-- Gallery Grid -->
       <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
-  <!-- CUSTOMER REVIEWS & RATING SECTION -->
-  <section id="reviews" class="py-16 lg:py-24 bg-ivory-warm border-y border-ivory-border">
+  <!-- Customer Ratings & Reviews -->
+  <section id="reviews" class="py-16 bg-sand/70 border-y border-stone-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-10 items-start">
-        
-        <!-- Left Rating Summary & CTA -->
-        <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 border border-ivory-border shadow-sm">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-maroon">Guest Feedback</span>
-          <h2 class="font-serif text-3xl font-bold text-stone-900 mt-2">Reviews &amp; Ratings</h2>
-          
-          <div id="ratingSummaryBox" class="mt-6 p-5 rounded-2xl bg-ivory-warm border border-ivory-border text-center">
-            <div class="flex items-center justify-center gap-1.5 text-saffron mb-2" id="averageStarsDisplay">
-              <!-- Empty/Outline Stars initially until first review is added -->
-              <svg class="w-7 h-7 text-stone-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              <svg class="w-7 h-7 text-stone-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              <svg class="w-7 h-7 text-stone-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              <svg class="w-7 h-7 text-stone-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-              <svg class="w-7 h-7 text-stone-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            </div>
-            <p id="ratingHeadline" class="font-bold text-stone-800 text-base">Be the first one to rate Annam Catering!</p>
-            <p id="ratingSubtext" class="text-xs text-stone-500 mt-1">Have you tasted our Virundhu or hosted an event with us in Coimbatore? Share your feedback below.</p>
+      <div class="bg-white rounded-3xl p-8 sm:p-10 border border-stone-200 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-stone-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-saffron-gold">Customer Ratings</span>
+            <h2 class="font-serif text-3xl font-bold text-maroon mt-1">Rate Annam Catering</h2>
+            <p id="reviewSubtitle" class="text-stone-600 mt-1">Have you tasted our food or booked us for an event in Coimbatore? Be the first one to rate this business!</p>
           </div>
-
-          <button id="openReviewModalBtn" class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm shadow transition flex items-center justify-center gap-2">
-            <svg class="w-5 h-5 text-amber-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            <span>Click to Rate &amp; Write a Review</span>
+          <button onclick="openReviewModal()" class="px-6 py-3.5 rounded-xl bg-saffron text-white font-bold text-sm hover:bg-saffron-gold transition shadow-md inline-flex items-center gap-2 shrink-0 cursor-pointer">
+            <i data-lucide="star" class="w-4 h-4 fill-white"></i>
+            <span>Click to Rate & Write Review</span>
           </button>
         </div>
 
-        <!-- Right Reviews Feed -->
-        <div class="lg:col-span-7 space-y-4">
-          <div id="reviewsListContainer">
-            <!-- Empty state card displayed before user submits a review -->
-            <div id="emptyReviewsState" class="bg-white rounded-3xl p-8 sm:p-10 border-2 border-dashed border-ivory-border text-center">
-              <div class="w-14 h-14 rounded-2xl bg-saffron-pale text-saffron flex items-center justify-center mx-auto mb-4">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
-              </div>
-              <h3 class="font-serif text-xl font-bold text-stone-900">Be the first to share your experience with Annam Catering</h3>
-              <p class="text-sm text-stone-600 max-w-md mx-auto mt-2 leading-relaxed">
-                We are excited to welcome feedback from our valued guests in Samichettipalayam and across Coimbatore. Click "Click to Rate &amp; Write a Review" to publish your story!
-              </p>
+        <div id="reviewsContainer" class="pt-8">
+          <div id="emptyReviewState" class="text-center py-8 max-w-md mx-auto space-y-3">
+            <div class="flex justify-center gap-1.5 text-stone-300">
+              <i data-lucide="star" class="w-8 h-8"></i>
+              <i data-lucide="star" class="w-8 h-8"></i>
+              <i data-lucide="star" class="w-8 h-8"></i>
+              <i data-lucide="star" class="w-8 h-8"></i>
+              <i data-lucide="star" class="w-8 h-8"></i>
             </div>
+            <h3 class="font-serif text-xl font-bold text-stone-800">Be the first one to rate this</h3>
+            <p class="text-sm text-stone-500">Share your experience with Annam Catering's food quality, punctuality, and service in Samichettipalayam.</p>
           </div>
+          <div id="reviewsList" class="grid md:grid-cols-2 gap-6 hidden"></div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- CONTACT, HOURS & DIRECT ENQUIRY SECTION -->
-  <section id="contact" class="py-16 lg:py-24 bg-ivory">
+  <!-- Enquire Now (WhatsApp Integrated) & Location Section -->
+  <section id="enquire" class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-10">
+      <div class="grid lg:grid-cols-12 gap-12">
         
-        <!-- Left Location & Hours Details -->
-        <div class="lg:col-span-5 space-y-6">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-emeraldleaf">Visit or Connect</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mt-2">Plan Your Feast With Us</h2>
-            <p class="text-stone-600 mt-3 text-base leading-relaxed">
-              Reach out to discuss custom menus, date availability, or schedule a complimentary tasting session at our Samichettipalayam kitchen.
-            </p>
+        <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-stone-200 shadow-lg">
+          <div class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold mb-2">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>Direct WhatsApp Booking (+91 96002 00960)</span>
           </div>
+          <h2 class="font-serif text-3xl font-bold text-maroon">Enquire Now on WhatsApp</h2>
+          <p class="text-stone-600 text-sm mt-2 mb-6">Fill in your event details below and click send—it opens WhatsApp directly to <strong>+91 96002 00960</strong> with your formatted catering enquiry ready to send.</p>
 
-          <div class="space-y-4">
-            <!-- Address Card -->
-            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-ivory-border shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <form id="enquiryForm" onsubmit="handleEnquirySubmit(event)" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Your Name *</label>
+                <input type="text" id="inqName" required placeholder="e.g. Karthikeyan S" class="w-full rounded-xl border border-stone-300 px-4 py-3 text-sm focus:outline-none focus:border-maroon" />
               </div>
               <div>
-                <h4 class="font-bold text-stone-900 text-sm">Kitchen &amp; Office Location</h4>
-                <p class="text-sm text-stone-600 mt-1">Samichettipalayam, Coimbatore, Tamil Nadu – 641047</p>
-                <a href="https://maps.google.com/?q=Samichettipalayam,Coimbatore" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-maroon hover:underline mt-2">
-                  <span>Open in Google Maps</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                </a>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Your Mobile Number *</label>
+                <input type="tel" id="inqPhone" required placeholder="e.g. +91 98422 XXXXX" class="w-full rounded-xl border border-stone-300 px-4 py-3 text-sm focus:outline-none focus:border-maroon" />
               </div>
             </div>
 
-            <!-- Operating Hours Card -->
-            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-ivory-border shadow-sm">
-              <div class="w-11 h-11 rounded-xl bg-emeraldleaf/10 text-emeraldleaf flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="grid sm:grid-cols-3 gap-5">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Event Date *</label>
+                <input type="date" id="inqDate" required class="w-full rounded-xl border border-stone-300 px-4 py-3 text-sm focus:outline-none focus:border-maroon" />
               </div>
-              <div class="w-full">
-                <div class="flex items-center justify-between">
-                  <h4 class="font-bold text-stone-900 text-sm">Operating Hours</h4>
-                  <span id="contactOpenBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emeraldleaf/15 text-emeraldleaf">Open Now</span>
-                </div>
-                <p class="text-sm text-stone-600 mt-1">Monday – Sunday: 7:00 AM – 10:00 PM</p>
-                <p class="text-xs text-stone-500 mt-1">Early morning Muhurtham deliveries available from 4:30 AM upon advance booking.</p>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Guest Count *</label>
+                <input type="number" id="inqGuests" required min="25" value="250" class="w-full rounded-xl border border-stone-300 px-4 py-3 text-sm focus:outline-none focus:border-maroon" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Meal Session</label>
+                <select id="inqSession" class="w-full rounded-xl border border-stone-300 px-4 py-3 text-sm bg-white focus:outline-none focus:border-maroon">
+                  <option>Morning Muhurtham Tiffin</option>
+                  <option selected>Afternoon Virundhu Lunch</option>
+                  <option>Evening Reception / Dinner</option>
+                  <option>Full Day (Breakfast + Lunch + Dinner)</option>
+                </select>
               </div>
             </div>
 
-            <!-- Quick Action Buttons (Share / Copy Details / Instant Callback) -->
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <button type="button" id="copyAddressBtn" class="py-3.5 px-4 rounded-2xl bg-ivory-warm hover:bg-ivory-border/60 border border-ivory-border text-stone-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                <svg class="w-4 h-4 text-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
-                <span id="copyAddressLabel">Copy Location</span>
-              </button>
-              <a href="#calculator" class="py-3.5 px-4 rounded-2xl bg-emeraldleaf hover:bg-emeraldleaf-dark text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-                <span>Calculate Quote</span>
-              </a>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Event Venue / Area in Coimbatore</label>
+              <input type="text" id="inqVenue" placeholder="e.g. Marriage Hall in Periyanaickenpalayam / Samichettipalayam" class="w-full rounded-xl border border-stone-300 px-4 py-3 text-sm focus:outline-none focus:border-maroon" />
             </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Menu Preferences & Notes</label>
+              <textarea id="inqNotes" rows="3" placeholder="Mention preferred package, Veg/Non-Veg preference, or special sweets..." class="w-full rounded-xl border border-stone-300 px-4 py-3 text-sm focus:outline-none focus:border-maroon"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-base transition shadow-lg flex items-center justify-center gap-2.5 cursor-pointer">
+              <i data-lucide="message-circle" class="w-5 h-5 fill-white"></i>
+              <span>Send Catering Enquiry via WhatsApp</span>
+            </button>
+          </form>
+
+          <!-- Confirmation Banner with Fallback Direct Link -->
+          <div id="enquirySuccess" class="hidden mt-6 p-5 rounded-2xl bg-leaf-light border border-leaf/30 text-leaf space-y-3">
+            <div class="flex items-center gap-2 font-bold text-base">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              <span>Opening WhatsApp (+91 96002 00960)...</span>
+            </div>
+            <p id="enquirySummaryText" class="text-sm text-stone-700"></p>
+            <a id="directWaFallback" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-leaf text-white px-4 py-2 rounded-lg hover:bg-leaf-dark transition">
+              <span>Tap here if WhatsApp didn't open</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
         </div>
 
-        <!-- Right Interactive Enquiry Form -->
-        <div class="lg:col-span-7">
-          <div class="bg-white rounded-3xl p-6 sm:p-10 border border-ivory-border shadow-xl">
-            <div class="flex items-center justify-between border-b border-ivory-border pb-5 mb-6">
-              <div>
-                <h3 class="font-serif text-2xl font-bold text-maroon">Enquire Now / Request Callback</h3>
-                <p class="text-xs sm:text-sm text-stone-500 mt-1">Fill in your event details and our team will respond promptly before 10:00 PM.</p>
-              </div>
-              <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-saffron-pale text-maroon text-xs font-bold">
-                Fast Response
-              </span>
+        <!-- Right: Location, Timings & Business Actions -->
+        <div id="location" class="lg:col-span-5 space-y-6">
+          <div class="bg-sand rounded-3xl p-8 border border-stone-200 space-y-6">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-maroon">Visit or Connect</h3>
+              <p class="text-sm text-stone-600 mt-1">Annam Catering • Caterers</p>
             </div>
 
-            <form id="enquiryForm" class="space-y-5">
-              <div class="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label for="enqName" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Your Full Name *</label>
-                  <input type="text" id="enqName" required placeholder="e.g., Karthikeyan S." class="w-full px-4 py-3 rounded-xl bg-ivory border border-ivory-border text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon" />
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white text-maroon flex items-center justify-center shrink-0 shadow-xs">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <label for="enqPhone" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Phone / WhatsApp Number *</label>
-                  <input type="tel" id="enqPhone" required placeholder="e.g., +91 98430 XXXXX" class="w-full px-4 py-3 rounded-xl bg-ivory border border-ivory-border text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon" />
-                </div>
-              </div>
-
-              <div class="grid sm:grid-cols-3 gap-5">
-                <div>
-                  <label for="enqDate" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Event Date *</label>
-                  <input type="date" id="enqDate" required class="w-full px-4 py-3 rounded-xl bg-ivory border border-ivory-border text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon" />
-                </div>
-                <div>
-                  <label for="enqGuests" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Guest Count *</label>
-                  <input type="number" id="enqGuests" min="25" max="5000" required placeholder="e.g., 250" class="w-full px-4 py-3 rounded-xl bg-ivory border border-ivory-border text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon" />
-                </div>
-                <div>
-                  <label for="enqVenue" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Venue Area</label>
-                  <input type="text" id="enqVenue" placeholder="e.g., Samichettipalayam" class="w-full px-4 py-3 rounded-xl bg-ivory border border-ivory-border text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon" />
+                  <span class="font-bold text-stone-900 block">Phone & WhatsApp</span>
+                  <a href="tel:+919600200960" class="text-maroon font-bold text-base hover:underline">+91 96002 00960</a>
                 </div>
               </div>
 
-              <div>
-                <label for="enqNotes" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Selected Package &amp; Custom Menu Notes</label>
-                <textarea id="enqNotes" rows="4" placeholder="Tell us about your event type, preferred menu package, live counters, or dietary preferences..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-ivory-border text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon"></textarea>
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white text-maroon flex items-center justify-center shrink-0 shadow-xs">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="font-bold text-stone-900 block">Address</span>
+                  <span class="text-stone-600">Samichettipalayam, Coimbatore, Tamil Nadu 641047</span>
+                </div>
               </div>
 
-              <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-maroon hover:bg-maroon-dark text-white font-bold text-base shadow-lg shadow-maroon/20 transition flex items-center justify-center gap-2">
-                <span>Submit Catering Enquiry</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white text-leaf flex items-center justify-center shrink-0 shadow-xs">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="font-bold text-stone-900 block">Business Hours</span>
+                  <span class="text-leaf font-semibold">Open Today • Closes at 10:00 PM</span>
+                  <span class="text-xs text-stone-500 block mt-0.5">Monday – Sunday: 6:00 AM – 10:00 PM</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white text-saffron-gold flex items-center justify-center shrink-0 shadow-xs">
+                  <i data-lucide="map" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="font-bold text-stone-900 block">Service Areas</span>
+                  <span class="text-stone-600">Samichettipalayam, Periyanaickenpalayam, Jothipuram, Thudiyalur, Saravanampatti & across Coimbatore.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-stone-300 h-52 bg-stone-200">
+              <iframe 
+                title="Annam Catering Samichettipalayam Coimbatore Map"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=76.9250%2C11.1250%2C76.9650%2C11.1550&layer=mapnik&marker=11.1400%2C76.9450" 
+                class="w-full h-full border-0"
+                loading="lazy">
+              </iframe>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <button onclick="downloadVCard()" class="py-3 px-4 rounded-xl bg-white border border-maroon/30 text-maroon font-bold text-xs hover:bg-maroon hover:text-white transition flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="contact" class="w-4 h-4"></i>
+                Add Contact
               </button>
-            </form>
-
-            <!-- Instant Confirmation Banner (Hidden initially) -->
-            <div id="enquiryConfirmation" class="hidden mt-6 p-6 rounded-2xl bg-emeraldleaf text-white fade-in">
-              <div class="flex items-start gap-4">
-                <div class="w-10 h-10 rounded-full bg-amber-400 text-emeraldleaf-dark flex items-center justify-center shrink-0 font-bold">
-                  ✓
-                </div>
-                <div>
-                  <h4 class="font-serif text-xl font-bold">Enquiry Received! Nandri!</h4>
-                  <p id="confirmationDetails" class="text-sm text-ivory/90 mt-1 leading-relaxed"></p>
-                  <button type="button" id="resetEnquiryBtn" class="mt-4 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold uppercase tracking-wider transition">
-                    Send Another Enquiry
-                  </button>
-                </div>
-              </div>
+              <button onclick="openClaimModal()" class="py-3 px-4 rounded-xl bg-white border border-stone-300 text-stone-700 font-bold text-xs hover:border-maroon hover:text-maroon transition flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="shield-check" class="w-4 h-4 text-saffron"></i>
+                Claim This Business
+              </button>
             </div>
           </div>
         </div>
@@ -780,768 +638,564 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="bg-stone-900 text-stone-300 pt-14 pb-8 border-t border-stone-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-stone-800">
-        <div>
-          <span class="font-serif text-2xl font-bold text-white">Annam Catering</span>
-          <p class="text-xs uppercase tracking-[0.18em] text-amber-400 font-semibold mt-1">Samichettipalayam • Coimbatore</p>
-          <p class="text-sm text-stone-400 mt-4 leading-relaxed">
-            Crafting authentic South Indian and Kongunadu festive feasts with pure ingredients, traditional hospitality, and punctual service across Coimbatore.
-          </p>
+  <!-- Footer -->
+  <footer class="bg-maroon-dark text-ivory/80 py-12 border-t border-saffron/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-saffron/20 border border-saffron/40 flex items-center justify-center text-amber-300">
+          <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
         </div>
-
         <div>
-          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="#overview" class="hover:text-amber-400 transition">Overview &amp; Services</a></li>
-            <li><a href="#menu" class="hover:text-amber-400 transition">Menu &amp; Price List</a></li>
-            <li><a href="#calculator" class="hover:text-amber-400 transition">Event Quote Calculator</a></li>
-            <li><a href="#gallery" class="hover:text-amber-400 transition">Photo Gallery</a></li>
-            <li><a href="#reviews" class="hover:text-amber-400 transition">Rate &amp; Review Us</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Business Info</h4>
-          <p class="text-sm text-stone-400">Location: Samichettipalayam, Coimbatore, Tamil Nadu</p>
-          <p class="text-sm text-stone-400 mt-2">Hours: Open Daily until 10:00 PM</p>
-          <a href="#contact" class="inline-block mt-4 px-5 py-2.5 rounded-xl bg-saffron hover:bg-saffron-light text-stone-950 font-bold text-sm transition">
-            Enquire Now
-          </a>
+          <span class="font-serif text-xl font-bold text-white block">Annam Catering</span>
+          <span class="text-xs text-stone-300">Samichettipalayam, Coimbatore • +91 96002 00960 • Open until 10:00 PM</span>
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
-        <p>&copy; <span id="currentYear">2026</span> Annam Catering, Samichettipalayam, Coimbatore. All rights reserved.</p>
-        <p>Traditional Banana Leaf Virundhu &amp; Event Catering Specialists</p>
+      <div class="flex flex-wrap justify-center gap-6 text-xs font-medium">
+        <a href="#overview" class="hover:text-amber-300 transition">Overview</a>
+        <a href="#menu" class="hover:text-amber-300 transition">Price List</a>
+        <a href="#gallery" class="hover:text-amber-300 transition">Photos</a>
+        <a href="#reviews" class="hover:text-amber-300 transition">Rate Us</a>
+        <a href="#enquire" class="hover:text-amber-300 transition">Enquire Now</a>
       </div>
+
+      <p class="text-xs text-stone-400">&copy; <span id="year"></span> Annam Catering, Coimbatore. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- WRITE A REVIEW MODAL -->
-  <div id="reviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
-    <div class="bg-ivory rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-ivory-border shadow-2xl relative fade-in">
-      <button id="closeReviewModalBtn" aria-label="Close Review Modal" class="absolute top-5 right-5 p-2 rounded-full bg-ivory-warm hover:bg-ivory-border text-stone-600 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  <!-- Floating Quick WhatsApp Button -->
+  <button onclick="openQuickWhatsApp()" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-3.5 rounded-full shadow-2xl flex items-center gap-2 font-bold text-sm transition hover:scale-105 cursor-pointer">
+    <i data-lucide="message-circle" class="w-5 h-5 fill-white"></i>
+    <span class="hidden sm:inline">WhatsApp Us</span>
+  </button>
+
+  <!-- Rate & Review Modal -->
+  <div id="reviewModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory rounded-3xl max-w-md w-full p-7 shadow-2xl border border-stone-200 relative">
+      <button onclick="closeReviewModal()" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
       </button>
+      <span class="text-xs font-bold uppercase tracking-widest text-saffron-gold">Your Feedback Matters</span>
+      <h3 class="font-serif text-2xl font-bold text-maroon mt-1">Rate Annam Catering</h3>
+      <p class="text-xs text-stone-500 mt-1">Samichettipalayam, Coimbatore</p>
 
-      <span class="text-xs font-bold uppercase tracking-widest text-saffron">Share Your Experience</span>
-      <h3 class="font-serif text-2xl font-bold text-stone-900 mt-1">Rate Annam Catering</h3>
-      <p class="text-xs sm:text-sm text-stone-600 mt-1">Your feedback helps families in Coimbatore plan their celebrations with confidence.</p>
-
-      <form id="reviewForm" class="mt-5 space-y-4">
-        <!-- Star Selector -->
+      <form onsubmit="submitReview(event)" class="mt-5 space-y-4">
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-2">Tap to Select Rating *</label>
-          <div id="starSelector" class="flex items-center gap-2">
-            <button type="button" data-star="1" class="star-btn p-1 text-amber-400 hover:scale-110 transition">
-              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            </button>
-            <button type="button" data-star="2" class="star-btn p-1 text-amber-400 hover:scale-110 transition">
-              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            </button>
-            <button type="button" data-star="3" class="star-btn p-1 text-amber-400 hover:scale-110 transition">
-              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            </button>
-            <button type="button" data-star="4" class="star-btn p-1 text-amber-400 hover:scale-110 transition">
-              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            </button>
-            <button type="button" data-star="5" class="star-btn p-1 text-amber-400 hover:scale-110 transition">
-              <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-            </button>
-            <span id="selectedRatingLabel" class="ml-2 text-xs font-bold text-emeraldleaf">5.0 / 5 — Excellent</span>
-          </div>
-          <input type="hidden" id="reviewRatingValue" value="5" />
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label for="reviewerName" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Your Name *</label>
-            <input type="text" id="reviewerName" required placeholder="e.g., Priya Darshini" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-border text-sm focus:outline-none focus:ring-2 focus:ring-maroon" />
-          </div>
-          <div>
-            <label for="reviewEvent" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Occasion</label>
-            <input type="text" id="reviewEvent" placeholder="e.g., Housewarming Lunch" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-border text-sm focus:outline-none focus:ring-2 focus:ring-maroon" />
+          <label class="block text-xs font-bold uppercase text-stone-600 mb-2">Tap to Select Rating *</label>
+          <div class="flex gap-2" id="starSelector">
+            <button type="button" onclick="setRating(1)" class="star-btn text-stone-300 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-8 h-8"></i></button>
+            <button type="button" onclick="setRating(2)" class="star-btn text-stone-300 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-8 h-8"></i></button>
+            <button type="button" onclick="setRating(3)" class="star-btn text-stone-300 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-8 h-8"></i></button>
+            <button type="button" onclick="setRating(4)" class="star-btn text-stone-300 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-8 h-8"></i></button>
+            <button type="button" onclick="setRating(5)" class="star-btn text-stone-300 hover:scale-110 transition cursor-pointer"><i data-lucide="star" class="w-8 h-8"></i></button>
           </div>
         </div>
 
         <div>
-          <label for="reviewText" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1">Your Review *</label>
-          <textarea id="reviewText" rows="3" required placeholder="Share what you loved about the food quality, taste, and service..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-border text-sm focus:outline-none focus:ring-2 focus:ring-maroon"></textarea>
+          <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Your Name *</label>
+          <input type="text" id="revName" required placeholder="e.g. Suresh Kumar" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-maroon" />
         </div>
 
-        <button type="submit" class="w-full py-3.5 rounded-2xl bg-maroon hover:bg-maroon-dark text-white font-bold text-sm shadow transition">
-          Publish Review
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Event / Dish Ordered</label>
+          <input type="text" id="revEvent" placeholder="e.g. Housewarming Lunch / Wedding Virundhu" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-maroon" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Your Review *</label>
+          <textarea id="revComment" required rows="3" placeholder="Tell others about the taste, hygiene, and service..." class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-maroon"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl royal-maroon-gradient text-white font-bold text-sm shadow-md hover:opacity-95 transition cursor-pointer">
+          Publish Rating
         </button>
       </form>
     </div>
   </div>
 
-  <!-- GALLERY LIGHTBOX MODAL -->
-  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="bg-ivory rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-ivory-border relative fade-in">
-      <button id="closeLightboxBtn" aria-label="Close Image Preview" class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-black/60 hover:bg-black text-white transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  <!-- Claim Business Owner Modal -->
+  <div id="claimModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory rounded-3xl max-w-md w-full p-7 shadow-2xl border border-stone-200 relative">
+      <button onclick="closeClaimModal()" class="absolute top-5 right-5 text-stone-400 hover:text-stone-700 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
       </button>
-      <div class="aspect-[16/10] bg-stone-900">
-        <img id="lightboxImg" src="" alt="" class="w-full h-full object-cover" />
+      <div class="w-11 h-11 rounded-xl bg-saffron/15 text-saffron-gold flex items-center justify-center mb-3">
+        <i data-lucide="shield-check" class="w-6 h-6"></i>
       </div>
-      <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <h3 class="font-serif text-2xl font-bold text-maroon">Claim This Business</h3>
+      <p class="text-sm text-stone-600 mt-1">Are you the owner or manager of <strong>Annam Catering (Samichettipalayam, Coimbatore)</strong>? Verify ownership to update phone numbers, photos, and live menu rates.</p>
+
+      <form onsubmit="submitClaim(event)" class="mt-5 space-y-4">
         <div>
-          <span id="lightboxBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-saffron-pale text-maroon text-xs font-bold uppercase tracking-wider">Category</span>
-          <h3 id="lightboxTitle" class="font-serif text-2xl font-bold text-stone-900 mt-1">Dish Title</h3>
-          <p id="lightboxDesc" class="text-sm text-stone-600 mt-1">Description</p>
+          <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Owner / Manager Name *</label>
+          <input type="text" required placeholder="Full Name" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-maroon" />
         </div>
-        <a href="#contact" id="lightboxEnquireBtn" class="shrink-0 px-5 py-3 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold text-center transition">
-          Book For Your Event
-        </a>
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Official Phone Number *</label>
+          <input type="tel" required value="+91 96002 00960" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-maroon" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl royal-maroon-gradient text-white font-bold text-sm shadow-md hover:opacity-95 transition cursor-pointer">
+          Request Owner Verification
+        </button>
+      </form>
+      <p id="claimSuccess" class="hidden mt-4 text-xs font-semibold text-leaf bg-leaf-light p-3 rounded-xl">
+        Verification request submitted! Our team will verify your business details for Annam Catering shortly.
+      </p>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Photos -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-3xl w-full relative" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white hover:text-amber-300 flex items-center gap-1 text-sm font-semibold cursor-pointer">
+        <span>Close</span> <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="" class="w-full max-h-[75vh] object-cover rounded-2xl shadow-2xl border-2 border-white/20" />
+      <div class="mt-3 text-white flex items-center justify-between">
+        <div>
+          <h4 id="lightboxTitle" class="font-serif text-xl font-bold"></h4>
+          <p id="lightboxDesc" class="text-xs text-stone-300"></p>
+        </div>
+        <a href="#enquire" onclick="closeLightbox()" class="px-4 py-2 rounded-lg bg-saffron text-white text-xs font-bold">Book This Menu</a>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION BANNER -->
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-emeraldleaf text-white shadow-2xl border border-amber-400/40 text-sm font-semibold fade-in">
-    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-    <span id="toastMessage">Action completed!</span>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 right-5 z-50 hidden bg-maroon-dark text-white px-5 py-3.5 rounded-xl shadow-2xl border border-saffron/30 text-sm font-medium flex items-center gap-2.5">
+    <i data-lucide="check-circle" class="w-5 h-5 text-amber-300"></i>
+    <span id="toastMsg">Action completed!</span>
   </div>
 
-  <!-- APPLICATION JAVASCRIPT -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. LIVE OPERATING STATUS CHECK (Open until 10:00 PM)
-      function updateOperatingStatus() {
-        const now = new Date();
-        const hour = now.getHours();
-        const isOpen = hour >= 7 && hour < 22; // 7:00 AM to 10:00 PM
-        const statusText = document.getElementById('openStatusText');
-        const contactBadge = document.getElementById('contactOpenBadge');
-        const liveDot = document.getElementById('liveDot');
-        const livePulse = document.getElementById('livePulse');
+    const WHATSAPP_NUMBER = '919600200960';
 
-        if (isOpen) {
-          statusText.textContent = 'Open until 10:00 PM • Samichettipalayam, Coimbatore';
-          contactBadge.textContent = 'Open Now (Until 10:00 PM)';
-          contactBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emeraldleaf/15 text-emeraldleaf';
-          liveDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400';
-          livePulse.classList.remove('hidden');
-        } else {
-          statusText.textContent = 'Opens at 7:00 AM (Closes 10:00 PM) • Samichettipalayam, Coimbatore';
-          contactBadge.textContent = 'Opens 7:00 AM';
-          contactBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-800';
-          liveDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-stone-400';
-          livePulse.classList.add('hidden');
-        }
+    const menuPackages = [
+      {
+        id: 1,
+        category: 'tiffin',
+        badge: 'Pure Veg • Morning',
+        title: 'Subha Muhurtham Tiffin',
+        price: 160,
+        estValue: '160',
+        desc: 'Ideal for early morning wedding Muhurthams, engagements, and temple functions.',
+        items: [
+          'Pineapple / Rava Kesari',
+          'Mallipoo Idli (2 Nos) & Medu Vada',
+          'Ghee Ven Pongal & Mini Masala Dosa',
+          'Arachuvitta Sambar & 3 Chutneys',
+          'Kumbakonam Degree Filter Coffee'
+        ]
+      },
+      {
+        id: 2,
+        category: 'wedding',
+        badge: 'Most Popular • Pure Veg',
+        title: 'Traditional South Indian Lunch',
+        price: 240,
+        estValue: '240',
+        desc: 'Classic banana leaf meal crafted for housewarmings, Seemantham, and family gatherings.',
+        items: [
+          'Elaneer / Paruppu Payasam & Jangiri',
+          '2 Poriyal, Kootu, Aviyal & Appalam',
+          'Steamed Ponni Rice, Paruppu & Pure Ghee',
+          'Drumstick Sambar, Kara Kuzhambu & Rasam',
+          'Thick Curd, Mango Pickle & Banana'
+        ]
+      },
+      {
+        id: 3,
+        category: 'wedding',
+        badge: 'Grand Feast • 24 Items',
+        title: 'Grand Kalyana Virundhu',
+        price: 350,
+        estValue: '350',
+        desc: 'Our signature 24-item royal wedding spread served with full uniformed hospitality staff.',
+        items: [
+          'Welcome Drink, Dry Jamun & Pal Payasam',
+          'Cashew Pakoda, Urulai Roast & Vazhakkai',
+          'Veg Biryani / Pulao with Onion Raitha',
+          'Full Banana Leaf Meals (Sambar, Vatha Kuzhambu, Rasam)',
+          'Sweet Beeda & Vanilla / Butterscotch Cup'
+        ]
+      },
+      {
+        id: 4,
+        category: 'kongu',
+        badge: 'Coimbatore Special',
+        title: 'Kongunadu Non-Veg Feast',
+        price: 420,
+        estValue: '420',
+        desc: 'Authentic Pollachi & Coimbatore style non-veg delicacies prepared with fresh farm spices.',
+        items: [
+          'Mutton / Chicken Seeraga Samba Biryani',
+          'Pallipalayam Chicken & Mutton Chukka',
+          'Boiled Egg Masala & Chicken 65',
+          'White Rice, Nattu Kozhi Kuzhambu & Rasam',
+          'Bread Halwa & Elaneer Payasam'
+        ]
+      },
+      {
+        id: 5,
+        category: 'wedding',
+        badge: 'VIP Banquet • 30+ Items',
+        title: 'Royal Maharaja Wedding Banquet',
+        price: 520,
+        estValue: '520',
+        desc: 'Luxury reception & marriage feast combining live chaat, north-south fusion, and traditional leaf service.',
+        items: [
+          'Live Welcome Mocktail & Soup Station',
+          'Paneer Tikka, Gobi 65 & Stuffed Parotta',
+          '28-Item Traditional Banana Leaf Virundhu',
+          'Live Jalebi with Rabri & Kulfi Counter',
+          'Dedicated VIP Table Service Crew'
+        ]
+      },
+      {
+        id: 6,
+        category: 'sweets',
+        badge: 'Add-on & Bulk Orders',
+        title: 'Sweets, Savories & Live Counters',
+        price: 95,
+        estValue: '160',
+        desc: 'Available as event add-ons or bulk festive sweet boxes across Samichettipalayam.',
+        items: [
+          'Mysore Pak, Badam Halwa & Dry Fruit Laddu',
+          'Live Kuzhi Paniyaram & Karupatti Coffee',
+          'Live Pani Puri, Pav Bhaji & Noodles',
+          'Custom Return Gift Sweet & Kaara Boxes',
+          'Minimum Order: 50 Plates / 5 Kg'
+        ]
       }
-      updateOperatingStatus();
+    ];
 
-      // Toast Notification Helper
-      const toastBanner = document.getElementById('toastBanner');
-      const toastMessage = document.getElementById('toastMessage');
-      let toastTimeout;
-      function showToast(msg) {
-        toastMessage.textContent = msg;
-        toastBanner.classList.remove('hidden');
-        toastBanner.classList.add('flex');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toastBanner.classList.add('hidden');
-          toastBanner.classList.remove('flex');
-        }, 3500);
+    const galleryItems = [
+      {
+        category: 'feast',
+        title: '24-Item Kalyana Banana Leaf Virundhu',
+        desc: 'Traditional wedding lunch served fresh on tender banana leaves in Coimbatore.',
+        img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        category: 'tiffin',
+        title: 'Crisp Ghee Roast & Muhurtham Tiffin',
+        desc: 'Hot dosas, fluffy idlis, and freshly ground coconut & tomato chutneys.',
+        img: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        category: 'feast',
+        title: 'Aromatic Seeraga Samba Biryani',
+        desc: 'Slow-cooked Kongunadu style biryani served with brinjal gravy and onion raita.',
+        img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        category: 'sweets',
+        title: 'Festive Ghee Sweets & Dry Fruit Halwa',
+        desc: 'Prepared in pure cow ghee for weddings, Diwali, and auspicious ceremonies.',
+        img: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        category: 'tiffin',
+        title: 'Brass Davara Filter Coffee Counter',
+        desc: 'Freshly brewed Kumbakonam degree filter coffee served piping hot to guests.',
+        img: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        category: 'sweets',
+        title: 'Elaneer Payasam & Dessert Station',
+        desc: 'Chilled tender coconut payasam and traditional South Indian festive desserts.',
+        img: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80'
       }
+    ];
 
-      // 2. MOBILE MENU NAVIGATION
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      const menuOpenIcon = document.getElementById('menuOpenIcon');
-      const menuCloseIcon = document.getElementById('menuCloseIcon');
-
-      mobileMenuBtn.addEventListener('click', () => {
-        const isHidden = mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden');
-        menuOpenIcon.classList.toggle('hidden', !isHidden);
-        menuCloseIcon.classList.toggle('hidden', isHidden);
-      });
-
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          menuOpenIcon.classList.remove('hidden');
-          menuCloseIcon.classList.add('hidden');
-        });
-      });
-
-      // 3. MENU & PACKAGES DATA + FILTERING
-      const menuPackages = [
-        {
-          id: 'classic-virundhu',
-          category: 'virundhu',
-          badge: 'Most Popular',
-          title: 'Classic Banana Leaf Virundhu',
-          price: 350,
-          unit: 'per plate',
-          description: 'Traditional 18-item South Indian festive lunch served on fresh banana leaves.',
-          items: [
-            'Elaneer Payasam & Carrot Halwa',
-            'Medhu Vadai, Mango Inji & Lemon Pickle',
-            'Poriyal, Kootu & Aviyal',
-            'Ponni Boiled Rice, Drumstick Sambar & Vatha Kuzhambu',
-            'Pepper Rasam, Thick Curd, Appalam & Banana'
-          ]
-        },
-        {
-          id: 'royal-kongu',
-          category: 'virundhu',
-          badge: 'Royal Wedding Special',
-          title: 'Royal Kongu Wedding Feast',
-          price: 550,
-          unit: 'per plate',
-          description: 'Grand 26-course Muhurtham banquet crafted with heirloom Kongunadu delicacies.',
-          items: [
-            'Welcome Fresh Nannari Sarbath & Badam Milk',
-            '2 Sweets: Elaneer Payasam & Kasi Halwa',
-            'Ulundhu Vadai, Vegetable Bonda & Kalan Masala',
-            '3 Seasonal Vegetable Poriyals, Paruppu Usili & Aviyal',
-            'Ghee Rice, Bisibelebath, Arachuvitta Sambar & Mor Kuzhambu',
-            'Curd Rice, Beeda & Fresh Ice Cream'
-          ]
-        },
-        {
-          id: 'morning-tiffin',
-          category: 'tiffin',
-          badge: 'Breakfast & Muhurtham',
-          title: 'Morning Tiffin Package',
-          price: 180,
-          unit: 'per plate',
-          description: 'Wholesome morning spread ideal for Muhurtham breakfasts, Grahapravesam & corporate meets.',
-          items: [
-            'Ghee Rava Kesari or Pineapple Kesari',
-            'Mallipoo Idli (2 pcs) & Crispy Medhu Vadai',
-            'Ghee Ven Pongal with Cashews',
-            'Mini Masala Dosa or Poori Masala',
-            '3 Chutneys, Tiffin Sambar & Degree Filter Coffee'
-          ]
-        },
-        {
-          id: 'kongunadu-special',
-          category: 'kongunadu',
-          badge: 'Coimbatore Signature',
-          title: 'Kongunadu Heritage Feast',
-          price: 480,
-          unit: 'per plate',
-          description: 'Authentic Coimbatore specialties slow-cooked with freshly roasted coriander & shallots.',
-          items: [
-            'Kongu Arisi Paruppu Sadam with Pure Ghee',
-            'Pallipalayam Style Spicy Mushroom / Paneer Roast',
-            'Kollu (Horsegram) Rasam & Drumstick Kara Kuzhambu',
-            'Ragi Kali / Kambu Koozh Welcome Shot',
-            'Karupatti (Palm Jaggery) Paal Payasam'
-          ]
-        },
-        {
-          id: 'reception-buffet',
-          category: 'virundhu',
-          badge: 'Evening Banquet',
-          title: 'Evening Reception Buffet',
-          price: 450,
-          unit: 'per plate',
-          description: 'Contemporary multi-cuisine buffet setup designed for evening wedding receptions.',
-          items: [
-            '2 Welcome Mocktails & Crispy Starters',
-            'Rumali Roti / Butter Naan with Paneer Butter Masala',
-            'Veg Dum Biryani with Onion Raitha & Brinjal Gravy',
-            'Mini Ghee Podi Idli & Curd Semiya',
-            'Gulab Jamun with Vanilla Ice Cream & Beeda'
-          ]
-        },
-        {
-          id: 'sweets-savories',
-          category: 'sweets',
-          badge: 'Festive Seer Bakshanam',
-          title: 'Traditional Sweets & Seer Box',
-          price: 240,
-          unit: 'per box / kg',
-          description: 'Pure ghee sweets and crisp savories prepared fresh for wedding Seer & festive gifting.',
-          items: [
-            'Coimbatore Mysore Pak (Pure Cow Ghee)',
-            'Tirunelveli Style Wheat Halwa & Boondi Laddu',
-            'Kai Murukku, Ribbon Pakoda & Thattai',
-            'Adhirasam & Kara Boondi',
-            'Custom Brass / Festive Gift Hamper Packing'
-          ]
-        },
-        {
-          id: 'live-counters-combo',
-          category: 'live',
-          badge: 'Crowd Favorite',
-          title: 'Signature Live Counters Trio',
-          price: 120,
-          unit: 'per guest add-on',
-          description: 'Interactive live stations manned by our uniformed chefs to delight your guests.',
-          items: [
-            'Live Dosa Tawa: Ghee Roast, Podi Uttapam & Kal Dosa',
-            'Hot Jalebi & Saffron Rabri Live Station',
-            'Authentic Brass Davara Kumbakonam Filter Coffee',
-            'Optional Pani Puri & Dahi Puri Chaat Cart'
-          ]
-        }
-      ];
-
-      const menuGrid = document.getElementById('menuGrid');
-      const menuTabs = document.querySelectorAll('.menu-tab');
-
-      function renderMenuCards(filterCategory = 'all') {
-        const filtered = filterCategory === 'all' 
-          ? menuPackages 
-          : menuPackages.filter(item => item.category === filterCategory);
-
-        menuGrid.innerHTML = filtered.map(pkg => `
-          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-ivory-border shadow-sm hover:shadow-xl hover:border-maroon/30 transition-all flex flex-col justify-between fade-in">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full bg-saffron-pale text-maroon text-[11px] font-bold uppercase tracking-wider">${pkg.badge}</span>
-                <div class="text-right">
-                  <span class="font-serif text-2xl font-bold text-emeraldleaf">₹${pkg.price}</span>
-                  <span class="block text-[11px] text-stone-500">${pkg.unit}</span>
-                </div>
+    function renderMenus(filter = 'all') {
+      const grid = document.getElementById('menuGrid');
+      const filtered = filter === 'all' ? menuPackages : menuPackages.filter(m => m.category === filter);
+      
+      grid.innerHTML = filtered.map(pkg => `
+        <div class="bg-white rounded-3xl p-7 border border-stone-200/90 shadow-xs hover:shadow-xl transition flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sand text-maroon">${pkg.badge}</span>
+              <div class="text-right">
+                <span class="font-serif text-2xl font-bold text-maroon">₹${pkg.price}</span>
+                <span class="text-xs text-stone-500 block">/ plate</span>
               </div>
-              <h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-900">${pkg.title}</h3>
-              <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">${pkg.description}</p>
-              
-              <div class="my-4 border-t border-ivory-border"></div>
-              
-              <ul class="space-y-2 text-xs sm:text-sm text-stone-700">
-                ${pkg.items.map(dish => `
-                  <li class="flex items-start gap-2">
-                    <svg class="w-4 h-4 text-emeraldleaf shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
-                    <span>${dish}</span>
-                  </li>
-                `).join('')}
-              </ul>
             </div>
-
-            <div class="pt-6 mt-4">
-              <button type="button" onclick="selectPackageForQuote('${pkg.title}', ${pkg.price})" class="w-full py-3 px-4 rounded-xl bg-ivory-warm hover:bg-maroon text-maroon hover:text-white border border-maroon/25 font-semibold text-sm transition flex items-center justify-center gap-2">
-                <span>Select for Quote</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </button>
-            </div>
+            <h3 class="font-serif text-2xl font-bold text-stone-900 group-hover:text-maroon transition">${pkg.title}</h3>
+            <p class="text-sm text-stone-600 mt-2 leading-relaxed">${pkg.desc}</p>
+            
+            <ul class="mt-5 pt-5 border-t border-stone-100 space-y-2.5">
+              ${pkg.items.map(item => `
+                <li class="flex items-start gap-2.5 text-sm text-stone-700">
+                  <i data-lucide="check" class="w-4 h-4 text-leaf shrink-0 mt-0.5"></i>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
           </div>
-        `).join('');
-      }
 
-      renderMenuCards('all');
-
-      menuTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          menuTabs.forEach(t => {
-            t.classList.remove('bg-maroon', 'text-white', 'shadow-sm');
-            t.classList.add('bg-white', 'text-stone-700', 'border', 'border-ivory-border');
-          });
-          tab.classList.add('bg-maroon', 'text-white', 'shadow-sm');
-          tab.classList.remove('bg-white', 'text-stone-700', 'border', 'border-ivory-border');
-          renderMenuCards(tab.dataset.category);
-        });
-      });
-
-      // Helper to jump from Menu Card directly to Calculator
-      window.selectPackageForQuote = function(packageName, price) {
-        const calcPackage = document.getElementById('calcPackage');
-        let matched = false;
-        for (let i = 0; i < calcPackage.options.length; i++) {
-          if (parseInt(calcPackage.options[i].value, 10) === price) {
-            calcPackage.selectedIndex = i;
-            matched = true;
-            break;
-          }
-        }
-        if (!matched) {
-          const opt = document.createElement('option');
-          opt.value = price;
-          opt.dataset.name = packageName;
-          opt.textContent = `${packageName} — ₹${price} / plate`;
-          calcPackage.appendChild(opt);
-          calcPackage.value = price;
-        }
-        updateQuoteCalculator();
-        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
-        showToast(`Selected "${packageName}" in Quote Calculator`);
-      };
-
-      // 4. INTERACTIVE QUOTE & PLATE ESTIMATOR
-      const calcEventType = document.getElementById('calcEventType');
-      const calcSession = document.getElementById('calcSession');
-      const calcGuests = document.getElementById('calcGuests');
-      const calcGuestsInput = document.getElementById('calcGuestsInput');
-      const calcPackage = document.getElementById('calcPackage');
-      const addonCheckboxes = document.querySelectorAll('.addon-checkbox');
-
-      function updateQuoteCalculator() {
-        const guests = Math.max(50, Math.min(1500, parseInt(calcGuests.value, 10) || 250));
-        const selectedOption = calcPackage.options[calcPackage.selectedIndex];
-        const basePrice = parseInt(selectedOption.value, 10);
-        const packageName = selectedOption.dataset.name || selectedOption.textContent.split('—')[0].trim();
-
-        let addonPerPlate = 0;
-        const selectedAddons = [];
-        addonCheckboxes.forEach(cb => {
-          if (cb.checked) {
-            addonPerPlate += parseInt(cb.value, 10);
-            selectedAddons.push(cb.dataset.name);
-          }
-        });
-
-        const effectiveRate = basePrice + addonPerPlate;
-        const totalCost = effectiveRate * guests;
-
-        document.getElementById('summaryEventTitle').textContent = calcEventType.value;
-        document.getElementById('summaryGuestBadge').textContent = `${guests.toLocaleString('en-IN')} Guests`;
-        document.getElementById('summarySession').textContent = calcSession.value;
-        document.getElementById('summaryPackage').textContent = packageName;
-        document.getElementById('summaryBaseRate').textContent = `₹${basePrice}`;
-        document.getElementById('summaryAddonRate').textContent = addonPerPlate > 0 ? `+₹${addonPerPlate} / plate` : 'None';
-        document.getElementById('summaryEffectiveRate').textContent = `₹${effectiveRate} / plate`;
-        document.getElementById('summaryTotalCost').textContent = `₹${totalCost.toLocaleString('en-IN')}`;
-
-        return {
-          eventType: calcEventType.value,
-          session: calcSession.value,
-          guests,
-          packageName,
-          selectedAddons,
-          effectiveRate,
-          totalCost
-        };
-      }
-
-      calcGuests.addEventListener('input', () => {
-        calcGuestsInput.value = calcGuests.value;
-        updateQuoteCalculator();
-      });
-
-      calcGuestsInput.addEventListener('input', () => {
-        let val = parseInt(calcGuestsInput.value, 10);
-        if (!isNaN(val)) {
-          if (val > 1500) val = 1500;
-          calcGuests.value = Math.max(50, val);
-          updateQuoteCalculator();
-        }
-      });
-
-      calcEventType.addEventListener('change', updateQuoteCalculator);
-      calcSession.addEventListener('change', updateQuoteCalculator);
-      calcPackage.addEventListener('change', updateQuoteCalculator);
-      addonCheckboxes.forEach(cb => cb.addEventListener('change', updateQuoteCalculator));
-
-      updateQuoteCalculator();
-
-      // Send Estimate to Contact Form
-      document.getElementById('sendEstimateBtn').addEventListener('click', () => {
-        const est = updateQuoteCalculator();
-        document.getElementById('enqGuests').value = est.guests;
-        const addonsText = est.selectedAddons.length > 0 ? est.selectedAddons.join(', ') : 'None';
-        document.getElementById('enqNotes').value = 
-          `Estimated Quote Request:\n` +
-          `• Event Type: ${est.eventType}\n` +
-          `• Meal Session: ${est.session}\n` +
-          `• Package: ${est.packageName} (₹${est.effectiveRate}/plate)\n` +
-          `• Live Counters: ${addonsText}\n` +
-          `• Estimated Total (${est.guests} guests): ₹${est.totalCost.toLocaleString('en-IN')}`;
-
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => document.getElementById('enqName').focus(), 500);
-        showToast('Estimate copied to Enquiry Form below!');
-      });
-
-      // 5. PHOTO GALLERY SHOWCASE & LIGHTBOX
-      const galleryItems = [
-        {
-          category: 'feast',
-          badge: 'Banana Leaf Feasts',
-          title: 'Grand Muhurtham Elai Virundhu',
-          desc: 'Traditional multi-course wedding feast served sequentially on tender green banana leaves.',
-          img: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=900&q=80',
-          fallback: 'https://placehold.co/800x600/1B4D3E/FDE68A?text=Grand+Elai+Virundhu'
-        },
-        {
-          category: 'live',
-          badge: 'Live Counters',
-          title: 'Crispy Ghee Roast & Tiffin Station',
-          desc: 'Live dosa tawa serving golden paper roasts, podi idlis, and piping hot sambar.',
-          img: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=80',
-          fallback: 'https://placehold.co/800x600/8B2635/FDE68A?text=Live+Ghee+Roast+Dosa'
-        },
-        {
-          category: 'live',
-          badge: 'Live Counters',
-          title: 'Kumbakonam Degree Filter Coffee',
-          desc: 'Traditional brass davara-tumbler frothy filter coffee brewed fresh for your guests.',
-          img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80',
-          fallback: 'https://placehold.co/800x600/691925/FEF3C7?text=Degree+Filter+Coffee'
-        },
-        {
-          category: 'sweets',
-          badge: 'Sweets',
-          title: 'Pure Ghee Sweets & Festive Payasam',
-          desc: 'Coimbatore Mysore Pak, Kasi Halwa, and saffron-infused Elaneer Payasam.',
-          img: 'https://images.unsplash.com/photo-1605197161470-5d2a9af0ac7e?auto=format&fit=crop&w=900&q=80',
-          fallback: 'https://placehold.co/800x600/D97706/FFFFFF?text=Pure+Ghee+Festive+Sweets'
-        },
-        {
-          category: 'feast',
-          badge: 'Banana Leaf Feasts',
-          title: 'Kongunadu Special Rice & Curry Spread',
-          desc: 'Fragrant Arisi Paruppu Sadam, drumsticks sambar, appalam, and farm-fresh poriyals.',
-          img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80',
-          fallback: 'https://placehold.co/800x600/1B4D3E/FFFFFF?text=Kongunadu+Special+Feast'
-        },
-        {
-          category: 'setup',
-          badge: 'Event Setup',
-          title: 'Royal Copper & Brass Buffet Presentation',
-          desc: 'Elegant dining hall arrangement for wedding receptions and corporate banquets in Coimbatore.',
-          img: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80',
-          fallback: 'https://placehold.co/800x600/8B2635/FFFFFF?text=Royal+Wedding+Buffet+Setup'
-        }
-      ];
-
-      const galleryGrid = document.getElementById('galleryGrid');
-      const galleryTabs = document.querySelectorAll('.gallery-tab');
-      const lightboxModal = document.getElementById('lightboxModal');
-
-      function renderGallery(filter = 'all') {
-        const items = filter === 'all' ? galleryItems : galleryItems.filter(g => g.category === filter);
-        galleryGrid.innerHTML = items.map((item, idx) => `
-          <div onclick="openLightbox(${galleryItems.indexOf(item)})" class="group cursor-pointer rounded-3xl overflow-hidden bg-white border border-ivory-border shadow-sm hover:shadow-xl transition-all fade-in">
-            <div class="relative aspect-[4/3] overflow-hidden bg-stone-200">
-              <img 
-                src="${item.img}" 
-                onerror="this.onerror=null;this.src='${item.fallback}';"
-                alt="${item.title}" 
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition"></div>
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur-sm text-amber-300 text-[11px] font-bold uppercase tracking-wider">
-                ${item.badge}
-              </span>
-              <div class="absolute bottom-3 left-4 right-4 text-white">
-                <h3 class="font-serif text-lg font-bold leading-snug">${item.title}</h3>
-                <p class="text-xs text-stone-200 line-clamp-1 mt-0.5">${item.desc}</p>
-              </div>
-            </div>
+          <div class="mt-7 pt-4 border-t border-stone-100 flex items-center gap-3">
+            <button onclick="selectPackageForQuote('${pkg.estValue}', '${pkg.title}')" class="w-full py-3 rounded-xl bg-sand hover:bg-maroon hover:text-white text-maroon font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>Select for Quote</span>
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+            </button>
           </div>
-        `).join('');
-      }
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
 
-      renderGallery('all');
-
-      galleryTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          galleryTabs.forEach(t => {
-            t.classList.remove('bg-emeraldleaf', 'text-white');
-            t.classList.add('bg-white', 'text-stone-700', 'border', 'border-ivory-border');
-          });
-          tab.classList.add('bg-emeraldleaf', 'text-white');
-          tab.classList.remove('bg-white', 'text-stone-700', 'border', 'border-ivory-border');
-          renderGallery(tab.dataset.filter);
+    document.querySelectorAll('.menu-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(b => {
+          b.classList.remove('bg-maroon', 'text-white');
+          b.classList.add('bg-sand', 'text-stone-700');
         });
-      });
-
-      window.openLightbox = function(index) {
-        const item = galleryItems[index];
-        const imgEl = document.getElementById('lightboxImg');
-        imgEl.src = item.img;
-        imgEl.onerror = () => { imgEl.src = item.fallback; };
-        imgEl.alt = item.title;
-        document.getElementById('lightboxBadge').textContent = item.badge;
-        document.getElementById('lightboxTitle').textContent = item.title;
-        document.getElementById('lightboxDesc').textContent = item.desc;
-        lightboxModal.classList.remove('hidden');
-        lightboxModal.classList.add('flex');
-      };
-
-      document.getElementById('closeLightboxBtn').addEventListener('click', () => {
-        lightboxModal.classList.add('hidden');
-        lightboxModal.classList.remove('flex');
-      });
-
-      document.getElementById('lightboxEnquireBtn').addEventListener('click', () => {
-        lightboxModal.classList.add('hidden');
-        lightboxModal.classList.remove('flex');
-      });
-
-      lightboxModal.addEventListener('click', (e) => {
-        if (e.target === lightboxModal) {
-          lightboxModal.classList.add('hidden');
-          lightboxModal.classList.remove('flex');
-        }
-      });
-
-      // 6. CUSTOMER REVIEWS & RATING SUBMISSION
-      const reviewModal = document.getElementById('reviewModal');
-      const openReviewModalBtn = document.getElementById('openReviewModalBtn');
-      const closeReviewModalBtn = document.getElementById('closeReviewModalBtn');
-      const starBtns = document.querySelectorAll('.star-btn');
-      const reviewRatingValue = document.getElementById('reviewRatingValue');
-      const selectedRatingLabel = document.getElementById('selectedRatingLabel');
-      const reviewForm = document.getElementById('reviewForm');
-      const reviewsListContainer = document.getElementById('reviewsListContainer');
-      const submittedReviews = [];
-
-      const ratingLabels = {
-        1: '1.0 / 5 — Needs Improvement',
-        2: '2.0 / 5 — Fair',
-        3: '3.0 / 5 — Good',
-        4: '4.0 / 5 — Very Good',
-        5: '5.0 / 5 — Excellent'
-      };
-
-      function setStarSelection(rating) {
-        reviewRatingValue.value = rating;
-        selectedRatingLabel.textContent = ratingLabels[rating];
-        starBtns.forEach(btn => {
-          const val = parseInt(btn.dataset.star, 10);
-          if (val <= rating) {
-            btn.classList.remove('text-stone-300');
-            btn.classList.add('text-amber-400');
-          } else {
-            btn.classList.remove('text-amber-400');
-            btn.classList.add('text-stone-300');
-          }
-        });
-      }
-
-      starBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          setStarSelection(parseInt(btn.dataset.star, 10));
-        });
-      });
-
-      openReviewModalBtn.addEventListener('click', () => {
-        reviewModal.classList.remove('hidden');
-        reviewModal.classList.add('flex');
-      });
-
-      closeReviewModalBtn.addEventListener('click', () => {
-        reviewModal.classList.add('hidden');
-        reviewModal.classList.remove('flex');
-      });
-
-      reviewModal.addEventListener('click', (e) => {
-        if (e.target === reviewModal) {
-          reviewModal.classList.add('hidden');
-          reviewModal.classList.remove('flex');
-        }
-      });
-
-      reviewForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const rating = parseInt(reviewRatingValue.value, 10);
-        const name = document.getElementById('reviewerName').value.trim();
-        const eventName = document.getElementById('reviewEvent').value.trim() || 'Family Celebration';
-        const text = document.getElementById('reviewText').value.trim();
-
-        submittedReviews.unshift({
-          rating,
-          name,
-          eventName,
-          text,
-          date: 'Just now'
-        });
-
-        renderSubmittedReviews();
-        reviewForm.reset();
-        setStarSelection(5);
-        reviewModal.classList.add('hidden');
-        reviewModal.classList.remove('flex');
-        showToast('Thank you! Your review has been published.');
-      });
-
-      function renderSubmittedReviews() {
-        const avg = (submittedReviews.reduce((acc, r) => acc + r.rating, 0) / submittedReviews.length).toFixed(1);
-        document.getElementById('ratingHeadline').textContent = `${avg} out of 5 Stars (${submittedReviews.length} ${submittedReviews.length === 1 ? 'Review' : 'Reviews'})`;
-        document.getElementById('ratingSubtext').textContent = 'Verified guest feedback for Annam Catering, Samichettipalayam.';
-
-        const starsHtml = Array.from({ length: 5 }, (_, i) => `
-          <svg class="w-7 h-7 ${i < Math.round(avg) ? 'text-saffron' : 'text-stone-300'}" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-          </svg>
-        `).join('');
-        document.getElementById('averageStarsDisplay').innerHTML = starsHtml;
-
-        reviewsListContainer.innerHTML = submittedReviews.map(rev => `
-          <div class="bg-white rounded-3xl p-6 border border-ivory-border shadow-sm fade-in">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-maroon text-white font-serif font-bold flex items-center justify-center">
-                  ${rev.name.charAt(0).toUpperCase()}
-                </div>
-                <div>
-                  <h4 class="font-bold text-stone-900 text-sm">${rev.name}</h4>
-                  <p class="text-xs text-stone-500">${rev.eventName} • ${rev.date}</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-0.5 text-saffron">
-                ${Array.from({ length: 5 }, (_, idx) => `
-                  <svg class="w-4 h-4 ${idx < rev.rating ? 'text-saffron' : 'text-stone-300'}" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                  </svg>
-                `).join('')}
-              </div>
-            </div>
-            <p class="text-sm text-stone-700 leading-relaxed">"${rev.text}"</p>
-          </div>
-        `).join('');
-      }
-
-      // 7. CONTACT ENQUIRY FORM & CLIPBOARD ACTION
-      const enquiryForm = document.getElementById('enquiryForm');
-      const enquiryConfirmation = document.getElementById('enquiryConfirmation');
-      const confirmationDetails = document.getElementById('confirmationDetails');
-
-      // Set min date on date picker to today
-      const todayStr = new Date().toISOString().split('T')[0];
-      document.getElementById('enqDate').setAttribute('min', todayStr);
-
-      enquiryForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('enqName').value.trim();
-        const phone = document.getElementById('enqPhone').value.trim();
-        const date = document.getElementById('enqDate').value;
-        const guests = document.getElementById('enqGuests').value;
-
-        confirmationDetails.textContent = `Thank you, ${name}! We have logged your catering enquiry for ${guests} guests on ${date}. Our Samichettipalayam catering coordinator will reach out to ${phone} shortly.`;
-        enquiryForm.classList.add('hidden');
-        enquiryConfirmation.classList.remove('hidden');
-        showToast('Enquiry submitted to Annam Catering!');
-      });
-
-      document.getElementById('resetEnquiryBtn').addEventListener('click', () => {
-        enquiryForm.reset();
-        enquiryConfirmation.classList.add('hidden');
-        enquiryForm.classList.remove('hidden');
-      });
-
-      // Copy Location to Clipboard using document.execCommand('copy')
-      document.getElementById('copyAddressBtn').addEventListener('click', () => {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = 'Annam Catering, Samichettipalayam, Coimbatore, Tamil Nadu - 641047 (Open until 10:00 PM)';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-          document.getElementById('copyAddressLabel').textContent = 'Copied!';
-          showToast('Address & hours copied to clipboard!');
-          setTimeout(() => {
-            document.getElementById('copyAddressLabel').textContent = 'Copy Location';
-          }, 2500);
-        } catch (err) {
-          showToast('Samichettipalayam, Coimbatore');
-        }
-        document.body.removeChild(tempInput);
+        btn.classList.remove('bg-sand', 'text-stone-700');
+        btn.classList.add('bg-maroon', 'text-white');
+        renderMenus(btn.dataset.category);
       });
     });
+
+    function selectPackageForQuote(val, title) {
+      const select = document.getElementById('estPackage');
+      select.value = val;
+      calculateEstimate();
+      document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Selected "${title}" in Plate Estimator`);
+    }
+
+    function calculateEstimate() {
+      const baseRate = parseInt(document.getElementById('estPackage').value, 10);
+      const guests = parseInt(document.getElementById('estGuests').value, 10);
+      let addonRate = 0;
+      document.querySelectorAll('.est-addon:checked').forEach(cb => {
+        addonRate += parseInt(cb.value, 10);
+      });
+
+      const finalPerPlate = baseRate + addonRate;
+      const total = finalPerPlate * guests;
+
+      document.getElementById('guestCountDisplay').textContent = guests.toLocaleString('en-IN');
+      document.getElementById('estPerPlate').textContent = `₹${finalPerPlate} / plate`;
+      document.getElementById('estTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+    }
+
+    function applyEstimateToForm() {
+      const eventType = document.getElementById('estEvent').value;
+      const pkgText = document.getElementById('estPackage').selectedOptions[0].text;
+      const guests = document.getElementById('estGuests').value;
+      const total = document.getElementById('estTotal').textContent;
+
+      document.getElementById('inqGuests').value = guests;
+      document.getElementById('inqNotes').value = `Occasion: ${eventType} | Selected Package: ${pkgText} | Estimated Budget: ${total} for ${guests} plates.`;
+      document.getElementById('enquire').scrollIntoView({ behavior: 'smooth' });
+      showToast('Quote details copied to WhatsApp Enquiry Form!');
+    }
+
+    function renderGallery(filter = 'all') {
+      const grid = document.getElementById('galleryGrid');
+      const items = filter === 'all' ? galleryItems : galleryItems.filter(g => g.category === filter);
+      grid.innerHTML = items.map(item => `
+        <div onclick="openLightbox('${item.img}', '${item.title.replace(/'/g, "\\'")}', '${item.desc.replace(/'/g, "\\'")}')" class="group relative rounded-2xl overflow-hidden aspect-4/3 bg-stone-200 cursor-pointer shadow-xs hover:shadow-xl transition">
+          <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+          <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <h3 class="font-serif text-lg font-bold leading-snug">${item.title}</h3>
+            <p class="text-xs text-stone-300 line-clamp-1 mt-0.5">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.gal-btn').forEach(b => {
+        b.classList.remove('bg-maroon', 'text-white');
+        b.classList.add('bg-sand', 'text-stone-700');
+      });
+      btn.classList.remove('bg-sand', 'text-stone-700');
+      btn.classList.add('bg-maroon', 'text-white');
+      renderGallery(cat);
+    }
+
+    function openLightbox(img, title, desc) {
+      document.getElementById('lightboxImg').src = img;
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxDesc').textContent = desc;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function downloadVCard() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Catering;Annam;;;',
+        'FN:Annam Catering - Coimbatore',
+        'ORG:Annam Catering',
+        'TITLE:Caterers (Open until 10:00 PM)',
+        'TEL;TYPE=WORK,VOICE:+919600200960',
+        'ADR;TYPE=WORK:;;Samichettipalayam;Coimbatore;Tamil Nadu;641047;India',
+        'NOTE:Traditional South Indian & Kongunadu Catering in Samichettipalayam, Coimbatore.',
+        'END:VCARD'
+      ].join('\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Annam_Catering_Coimbatore.vcf';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Annam Catering (+91 96002 00960) contact saved!');
+    }
+
+    let selectedRating = 5;
+    const userReviews = [];
+
+    function openReviewModal() {
+      document.getElementById('reviewModal').classList.remove('hidden');
+      setRating(5);
+    }
+
+    function closeReviewModal() {
+      document.getElementById('reviewModal').classList.add('hidden');
+    }
+
+    function setRating(rating) {
+      selectedRating = rating;
+      const buttons = document.querySelectorAll('#starSelector .star-btn');
+      buttons.forEach((btn, i) => {
+        const icon = btn.querySelector('svg');
+        if (i < rating) {
+          btn.classList.remove('text-stone-300');
+          btn.classList.add('text-amber-500');
+          if (icon) icon.classList.add('fill-amber-400');
+        } else {
+          btn.classList.add('text-stone-300');
+          btn.classList.remove('text-amber-500');
+          if (icon) icon.classList.remove('fill-amber-400');
+        }
+      });
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      const name = document.getElementById('revName').value.trim();
+      const eventName = document.getElementById('revEvent').value.trim() || 'Catering Order';
+      const comment = document.getElementById('revComment').value.trim();
+
+      userReviews.unshift({ name, eventName, comment, rating: selectedRating, date: 'Just now' });
+      renderReviews();
+      closeReviewModal();
+      e.target.reset();
+      showToast('Thank you! Your rating has been published.');
+    }
+
+    function renderReviews() {
+      if (userReviews.length === 0) return;
+      document.getElementById('emptyReviewState').classList.add('hidden');
+      const list = document.getElementById('reviewsList');
+      list.classList.remove('hidden');
+      document.getElementById('reviewSubtitle').textContent = `Showing ${userReviews.length} verified customer rating(s) for Annam Catering.`;
+
+      list.innerHTML = userReviews.map(r => `
+        <div class="p-6 rounded-2xl bg-ivory border border-stone-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="font-bold text-stone-900">${r.name}</h4>
+              <span class="text-xs text-saffron-gold font-semibold">${r.eventName}</span>
+            </div>
+            <div class="flex items-center gap-0.5 text-amber-500">
+              ${Array(r.rating).fill('<i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>').join('')}
+            </div>
+          </div>
+          <p class="text-sm text-stone-700 leading-relaxed">"${r.comment}"</p>
+          <span class="text-[11px] text-stone-400 block">${r.date}</span>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openClaimModal() {
+      document.getElementById('claimModal').classList.remove('hidden');
+    }
+    function closeClaimModal() {
+      document.getElementById('claimModal').classList.add('hidden');
+    }
+    function submitClaim(e) {
+      e.preventDefault();
+      document.getElementById('claimSuccess').classList.remove('hidden');
+      setTimeout(() => {
+        closeClaimModal();
+        document.getElementById('claimSuccess').classList.add('hidden');
+        e.target.reset();
+      }, 2200);
+    }
+
+    function handleEnquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const phone = document.getElementById('inqPhone').value.trim();
+      const date = document.getElementById('inqDate').value;
+      const guests = document.getElementById('inqGuests').value;
+      const session = document.getElementById('inqSession').value;
+      const venue = document.getElementById('inqVenue').value.trim() || 'Not specified';
+      const notes = document.getElementById('inqNotes').value.trim() || 'None';
+
+      const message = [
+        `*New Catering Enquiry - Annam Catering*`,
+        `----------------------------------`,
+        `*Name:* ${name}`,
+        `*Customer Phone:* ${phone}`,
+        `*Event Date:* ${date}`,
+        `*Guest Count:* ${guests} Plates`,
+        `*Meal Session:* ${session}`,
+        `*Venue / Area:* ${venue}`,
+        `*Menu / Quote Notes:* ${notes}`
+      ].join('\n');
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+      const banner = document.getElementById('enquirySuccess');
+      document.getElementById('enquirySummaryText').textContent = 
+        `Enquiry prepared for ${name} (${guests} guests • ${session} on ${date}).`;
+      document.getElementById('directWaFallback').href = whatsappUrl;
+      banner.classList.remove('hidden');
+
+      showToast('Redirecting to WhatsApp (+91 96002 00960)...');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function openQuickWhatsApp() {
+      const quickMsg = encodeURIComponent('Vanakkam Annam Catering! I would like to enquire about catering packages and availability in Coimbatore.');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${quickMsg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+    document.getElementById('inqDate').min = tomorrow;
+    document.getElementById('inqDate').value = tomorrow;
+
+    renderMenus();
+    renderGallery();
+    calculateEstimate();
+    lucide.createIcons();
   </script>
 </body>
 </html>
